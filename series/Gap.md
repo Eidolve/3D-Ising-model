@@ -46,13 +46,15 @@ At a fixed $X$ these bounds are sharp among probability measures with the specif
 
 ## Computation
 
-Run `python gap.py` in this directory with [phase.csv](phase.csv) and [order23.csv](order23.csv). Each rational root bracket from the crossing calculation is rounded out to a grid of spacing $10^{-9}$ in $X$. By Griffiths monotonicity of $\chi$ in $K$, use the larger $X$ for the lower bound and the smaller $X$ for the upper bound. Each rational endpoint has its own support bound. The bound computed at the smaller $X$ also holds throughout the interval by keeping the same $(w,s)$. The code scales the moments by a common denominator and uses fraction-free elimination. All final decimal susceptibility endpoints are rounded outward by rational arithmetic.
+Run `python gap.py` in this directory with [phase.csv](phase.csv) and [order25.csv](order25.csv). Each rational root bracket from the crossing calculation is rounded out to a grid of spacing $10^{-9}$ in $X$. By Griffiths monotonicity of $\chi$ in $K$, use the larger $X$ for the lower bound and the smaller $X$ for the upper bound. Each rational endpoint has its own support bound. The bound computed at the smaller $X$ also holds throughout the interval by keeping the same $(w,s)$. The code scales the moments by a common denominator and uses fraction-free elimination. All final decimal susceptibility endpoints are rounded outward by rational arithmetic.
 
 [gap.csv](gap.csv) compares using only the moments that defined each crossing with using all 23. For example, at $K_{18}$ the first 17 orders give $[4.1415121540,4.4066062204]$. The next six orders resolve the sign of $\chi(K_{18})-\sqrt{18}$. The exclusion argument requires $5\tanh K<1$ and gives no estimate at the critical point.
 
 ## Replacing the crossing observable
 
-The same script evaluates two additional rational arguments. At $X=0.536625$ the upper bound on $\chi$ is $4.8989115772$, strictly below $\sqrt{24}$. At $X=0.532098$ its lower bound is $4.8990044442$, strictly above. Thus the unique solution to $\chi(K_*)=\sqrt{24}$ satisfies
+The two new moments narrow the $K_{24}$ interval to $[4.8634034278,5.0264381761]$ and give $[5.0657703724,5.3040361670]$ at $K_{26}=0.1593304119\ldots$. The table above retains just the first 23 moments for a comparison at equal information.
+
+The same script evaluates two additional rational arguments using 23 moments. At $X=0.536625$ the upper bound on $\chi$ is $4.8989115772$, strictly below $\sqrt{24}$. At $X=0.532098$ its lower bound is $4.8990044442$, strictly above. Thus the unique solution to $\chi(K_*)=\sqrt{24}$ satisfies
 $$
  -\tfrac14\log(0.536625)<K_*<-\tfrac14\log(0.532098).
 $$

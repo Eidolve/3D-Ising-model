@@ -12,9 +12,9 @@ Each CSV row is $m,j,c_{mj}$ in that order. Missing entries vanish. Equivalently
 
 In this directory, with Python 3.10+ and a GNU C++17 compiler, run
 
-    python generate.py 23 4
+    python generate.py 25 4
 
-The first number is the maximum order, the second the worker count. The order 23 calculation yields 477 nonzero integer coefficients. The largest two transfer arrays together occupy 192 MiB per worker. One run took 97 seconds on four workers. Independent runs to orders 21 and 19 gave the same first 391 and 315 entries. The independent rooted deletion recursion agrees on all 187 entries through order 15. For shorter runs choose any target from 2 through 23.
+The first number is the maximum order (2 to 25), the second the worker count. To compute the square lattice use the extra argument **square**. The cubic table through order 25 has 573 nonzero integers. Its first 477 entries reproduce the order-23 table. The independent rooted recursion gives the same 187 entries through order 15.
 
 ## Why a smaller cuboid suffices
 
@@ -77,7 +77,7 @@ A monomial of degree at most $r$ in this derivative arises from a monomial of de
 $$
 a+b+c\le\lfloor(r+1)/2\rfloor+3.
 $$
-At order 23 this second cutoff is 9, so the largest cross-section requiring a full nonlinear fit is only $3\times3$. All large boxes require just one partition calculation each.
+At orders 23 through 25 this second cutoff is 9, so the largest cross-section requiring a full nonlinear fit is only $3\times3$. All large boxes require just one partition calculation each.
 
 For each small cuboid fit the site factors and take their logarithms. From each rooted array subtract all translates of smaller rooted arrays already corrected, with all distinct axis orientations. Every marked support is then counted exactly in its minimal box. Conversely, sum these corrected arrays over all their placements into a large box to recover the log factors there. Axis permutations with equal lengths give identical arrays by symmetry. Exponentiate each recovered log factor through order $r$.
 
@@ -90,19 +90,59 @@ On layer $i$, a set $S$ of occupied sites contributes $L_i(S)=v^{e(S)}\prod_{s\i
 * For odd depth $2m+1$, transfer $m$ complete layers, then sum $L_{m+1}(T)(Vx)(T)^2$ over the middle layer. A single-layer box uses the direct sum of its layer weights.
 * For even depth $2m$, compute $Y(U)=\sum_{S\supseteq U}x(S)$ by subset summation. Since $v^{|S\cap T|}=\sum_{U\subseteq S\cap T}(v-1)^{|U|}$, the full contraction is $\sum_U(v-1)^{|U|}Y(U)^2$. Each term starts in degree at least $2|U|$.
 
-This requires just two arrays of $2^{ab}$ series for a large sorted box. The fitted log factors have been truncated but retain exact reflection symmetry.
+These axis-aligned transfers use two arrays of $2^{ab}$ series. At order 25 the largest box is $5^3$ and a pair of these arrays would need 6.5 GiB per worker.
+
+### Diagonal transfer through an inversion plane
+
+For the largest odd-sum boxes ($5^3$, $4\times5\times6$, $3\times6\times6$), order the sites by increasing $x+y+z$ and break ties by decreasing $x$, then decreasing $y$. Coordinates start at zero. Every edge changes the coordinate sum by one. Process sites up to and including the central plane $x+y+z=(a+b+c-3)/2$, keeping just the spins with unprocessed neighbours.
+
+For each new site, sum out any previous spins whose last unprocessed neighbour is this site. For a fixed assignment to the remaining spins let $b$ be the number of occupied neighbours among them. With $F(Y)$ the old amplitude for the occupied subset $Y$ of the spins being removed, the two outgoing amplitudes are
+$$
+ F_0=\sum_Y F(Y),\qquad F_1=u_i\sum_Y v^{b+|Y|}F(Y).
+$$
+Delay the activity $u_i=\rho f_i/(1-\rho)$ of every central site until the two halves are combined. Let $A(S)$ be the amplitude with central occupation $S$. The inversion $I(x,y,z)=(a-1-x,b-1-y,c-1-z)$ exchanges the halves, preserves the fitted activities and reverses the order on the central plane. There are no edges within this plane. The full contraction is
+$$
+ P_B=\sum_S A(S)A(IS)\prod_{i\in S}u_i.
+$$
+The reversal acts on locations, preserving spin values. Using $A(S)^2$ in place of this product would generally pair different boundary conditions. At any intermediate step, each occupied noncentral spin still retained costs one power of $\rho$ already, while each occupied central spin costs one power still to come. These two counts bound the stored degrees from below and above. The $5^3$ transfer has 19 spins on the center plane and at most 21 retained spins even between planes. One dense array at that peak uses $2^{21}\times 26\times 4$ bytes, or 208 MiB.
+
+## Reducing the number of interaction samples
+
+Write $C_m(v)=\sum_j c_{mj}v^j$. The finite logarithmic derivative $uP'_B/P_B$ has integer coefficients in $u,v$ since the denominator has constant term 1. Applying the ordinary connected-support cuboid identity proves bulk integrality.
+
+**Degree from boundary.** Every product in the logarithm at total order $m$ can be represented by $m$ distinct sites by translating the sets in different factors far apart. Then $n=3m-j$ is half their edge boundary, the sum of the numbers of occupied runs on lines in the three coordinate directions. This dominates the sum of the three coordinate projection sizes. If $a$ is one projection size, perpendicular slices have at most $a$ sites. A slice of $q$ sites contributes at least $b(q)=\lceil2\sqrt q\rceil$ to the other two projections by the arithmetic-geometric mean inequality. With $F_a(0)=0$ set
+$$
+ F_a(t)=\min_{1\le q\le\min(a,t)}\{F_a(t-q)+b(q)\},\qquad
+ B(t)=\min_{1\le a\le t}(a+F_a(t)).
+$$
+Then $\deg C_m\le D_m=3m-B(m)$. In two dimensions use $D_m=2m-b(m)$. In three dimensions $D_{24}=46$ and $D_{25}=48$.
+
+**A zero at the independent-site point.** In dimension $d$, put $t=\tanh K$, $y=\operatorname{sech}^2 h$ and $A_m=[y^m](\partial_h p/\tanh h)$. Expanding an edge as $\cosh K(1+t\sigma_i\sigma_j)$ shows that the order-$r$ coefficient in the reduced partition function has degree at most $r$ in $y$. Each edge set has at most $2r$ odd-degree sites, in even number, each contributing $\tanh h$. The degree property survives taking the logarithm and applying $(\tanh h)^{-1}\partial_h=-2y\partial_y$. The independent part of the pressure contributes 1 to the ratio. Thus $A_m=O(t^m)$.
+
+Writing $z=e^{-2h}$ gives $y=4z/(1+z)^2$ and $\partial_h p=1+2\sum_{j\ge1}z^j v^{-dj}C_j(v)$. In coefficient extraction, $dy/y=\tanh h\,dz/z$ cancels the denominator. Therefore
+$$
+ 4^m A_m=\binom{2m}{m}+2\sum_{j=1}^m\binom{2m}{m-j}v^{-dj}C_j(v).
+$$
+Since $v-1=4t+O(t^2)$, the first $m$ Taylor coefficients at $v=1$ are determined by previous rows alone:
+$$
+ C_m(v)\equiv-\tfrac12\binom{2m}{m}v^{dm}
+ -\sum_{j=1}^{m-1}\binom{2m}{m-j}v^{d(m-j)} C_j(v)
+ \pmod{(v-1)^m}.
+$$
+Subtract the known terms and divide by $(v-1)^m$ before interpolating. Through order 24 this requires at most 23 other values. At order 25 the leading coefficient $c_{25,48}=-1300$ follows from counting compact sets below. Subtracting $-1300(v-1)^{48}$ leaves the same sample count. The full table uses the 23 interaction values $0,2,3,\ldots,23$ at each prime. No published high-temperature or low-temperature coefficients are inputs.
 
 ## Exact integer recovery
-
-The finite logarithmic derivative $uP'_B/P_B$ has integer coefficients in $u,v$ since the denominator has constant term 1. Applying the ordinary connected-support cuboid identity proves bulk integrality. For a set of $m$ sites, counting occupied lines in each coordinate projection and using the discrete Loomis–Whitney inequality gives $e(S)\le 3m-3m^{2/3}$. This degree bound survives products at fixed total order, since $\sum_i m_i^{2/3}\ge(\sum_i m_i)^{2/3}$. This explains the number of interpolation points in the program.
 
 For a sharper coefficient bound use the independent site deletion formula. The occupation odds $R$ at a root with $b$ previously shifted neighbours obey
 $$
 R=u v^b\prod_j\frac{1+vR_j}{1+R_j}.
 $$
-Delete the root and multiply its surviving neighbours' activities by $v$ one after another. For each step, $R_j$ is the corresponding neighbour's odds before that multiplication. The occupation $U=R/(1+R)$ has an absolute coefficient majorant obtained by bounding every $v^b$ by 1 in coefficient norm and each $v-1$ by 2. At $u=1/32$, a non-root site has at most five children, since at least its parent was deleted. If their majorants are at most $1/10$, the odds majorant is at most $t=1.2^5/32$, and $U$ is bounded by $t/(1-t)<1/10$. The bound holds inductively from leaves. At the root use six children and $1.2^6/32$, still giving $U<1/4$. Thus $\sum_j|c_{mj}| < 32^m/4$.
-
-Interpolation is done separately at primes larger than all orders and degrees. Their product exceeds $32^k/2$, sufficient to reconstruct each signed integer uniquely. Four primes suffice through order 23. The 29-bit moduli keep sums of up to 24 unreduced products below $2^{64}$.
+Delete the root and multiply its surviving neighbours' activities by $v$ one after another. For each step, $R_j$ is the corresponding neighbour's odds before that multiplication. The occupation $U=R/(1+R)$ has an absolute coefficient majorant obtained by bounding every $v^b$ by 1 in coefficient norm and each $v-1$ by 2. Indeed $(1+vR_j)/(1+R_j)=1+(v-1)U_j$. A non-root site has at most $2d-1$ children since its parent has already been deleted. With nonnegative formal coefficients define
+$$
+ H_q(X)=\frac{u(1+2X)^q}{1-u(1+2X)^q},\qquad
+ L=H_{2d-1}(L),\quad L_*=H_{2d}(L).
+$$
+Induction on deletion trees gives $\sum_j |c_{mj}|\le[u^m]L_*$. In dimension three the bound at order 25 is $445174630501691097359032678877041$. Four primes just below $2^{29}$ have product exceeding twice the maximum through order 25. Reconstruct the signed integers in the ordinary $v$ basis after interpolation and conversion modulo each prime. Up to 26 unreduced products fit in a 64-bit unsigned accumulator.
 
 ## Independent check at zero field
 
@@ -114,17 +154,30 @@ M=1+2\sum_{m,j} c_{mj} y^{3m-j},\qquad
 \chi=-\sum_{m,j} m c_{mj} y^{3m-j}.
 $$
 
-These formal low-temperature identities use plus boundary conditions. Their $\chi$ is one quarter of $\partial_h^2p$ here. Each series agrees with Table 2 through $y^{25}$ inclusive. At that order the coefficients are $6691611633$, $-144655483440$, and $736260986208$.
+These formal low-temperature identities use plus boundary conditions. Their $\chi$ is one quarter of $\partial_h^2p$ here. The series can be completed through $y^{30}$. Since $B(30)=31$, selecting 30 sites excludes every term with $m\ge30$ at these orders. For $26\le m\le29$ the only splits satisfying $B(k)+B(m-k)\le30$ with $1\le k\le m/2$ have $k=1$ and $m=26,27,28$. All three split costs are exactly 30. Therefore through $n=29$ the missing terms come from single connected sets only, each contributing $-m$ per translation class to $c_{m,3m-n}$.
 
-Completeness follows from a projection bound. Every product in the logarithm at total order $m$ can be represented by $m$ distinct sites by translating the sets in different factors far apart. Then $n=3m-j$ is half their edge boundary, at least the sum of the three coordinate projection sizes. Keeping any $s\le m$ sites cannot increase that sum. Let $a$ be one projection size of these $s$ sites. Slicing perpendicular to the projection direction gives at most $a$ sites per slice. A slice of $q$ sites contributes at least $\lceil 2\sqrt q\rceil$ to the other two projections. With $F_a(0)=0$ set
-$$
-F_a(t)=\min_{1\le q\le\min(a,t)}\{F_a(t-q)+\lceil 2\sqrt q\rceil\}.
-$$
-Then $n\ge\min_{1\le a\le s}(a+F_a(s))$. For $s=24,25$ this gives 26 and 27 respectively. Thus no missing order can contribute through $y^{25}$, and at $y^{26}$ only the single unknown $c_{24,46}$ can enter.
+**Why the last coefficient of row 25 is known.** For a fixed projection size $a$, enumerate positive slice sizes $q_i\le a$ with $\sum q_i=25$ and $a+\sum_i b(q_i)\le27$. The only possible $a$ is 9, and there are three slices. Applying this along each axis puts a connected set inside a $3^3$ cube. It has to retain 48 of the 54 bonds. Removing two corners gives 28 choices, and removing a corner with an adjacent edge midpoint gives 24 more. No other pair removes just six bonds. This yields $-25(28+24)=-1300$.
 
-One additional comparison uses that last fact. At order $y^{26}$ the unknown terms in $(\Lambda_0,M,\chi)$ are proportional to $(1,-48,576)$. Hence the two combinations $M+48\Lambda_0$ and $\chi-576\Lambda_0$ are known there even though the three series separately are incomplete. They equal $-553989882648$ and $9922378979532$, matching Table 2. Both combinations use $c_{23,43}=-3864$ from the final computed order.
+**Counting connected sets.** In **zero_field.py**, choose an axis with smallest projection size $a\le10$. Enumerate sorted positive slice sizes $q_i\le a$ with sum $m$ and slack $s=30-a-\sum_i b(q_i)\ge0$. If the largest size $q$ occurs $f$ times, at least one of those slices has planar half-boundary at most $b(q)+\lfloor s/f\rfloor$. That bound also limits the sum of its numbers of occupied rows and columns. The full projection $P$ is connected, so we can grow the slice to $P$ one adjacent cell at a time. Each of the $a-q$ added cells increases the sum by at most one. Hence the bounding rectangle dimensions obey
+$$
+ w+h\le b(q)+\lfloor s/f\rfloor+a-q.
+$$
+Enumerate projection masks $P$ in these rectangles, all distinct orders of the slice sizes and submasks of the given sizes with union $P$. The half-boundary is the sum of the actual planar half-boundaries plus the count of occupied runs normal to the slices. Reject disconnected stacks and those with a smaller projection in another direction. To restore orientations count both rectangle orders for unequal sides and weight by $3/k$ if $k$ directions tie for smallest projection.
+
+**Two components at order 30.** Decompose each finite spin set uniquely into connected components. Two such components can coexist if disjoint and nonadjacent. In $\log P_B$, a pair of distinct compatible components cancels between $P_B-1$ and $-(P_B-1)^2/2$. Each incompatible pair remains with coefficient $-1$. By the split bound above, only a singleton and a connected set of 25, 26 or 27 sites of half-boundary 27 enter. No further split is possible. The same slice bound as for 25 sites puts all three shapes in $3^3$. The 26-site sets omit one corner and the 27-site set is the full cube. Count incompatible singleton locations by taking occupied sites plus distinct external neighbours. For the full cube this gives $27+54=81$. Each removed corner becomes an external neighbour while losing three exterior neighbours, and an omitted edge midpoint loses two. Thus the numbers of incompatible pairs up to translations at total sizes 26, 27 and 28 are $28\cdot75+24\cdot76$, $8\cdot78$ and $81$, respectively. Add $m$ times these counts to the connected-set contribution.
+
+| $m$ | $n=27$ | $n=28$ | $n=29$ | $n=30$ |
+| --- | ---: | ---: | ---: | ---: |
+| 26 | −208 | −312 | −106860 | −1731938 |
+| 27 | −27 | 0 | −11016 | −225504 |
+| 28 | 0 | 0 | −1512 | −23100 |
+| 29 | 0 | 0 | 0 | −2088 |
+
+Each entry denotes $c_{m,3m-n}$. These are partial high-field rows, complete for the low-temperature coefficients through order 30. The three series through order 26 agree with Guttmann and Enting. At order 27 the magnetization and susceptibility agree with [Bhanot et al., Table VI](https://arxiv.org/pdf/hep-lat/9303002#page=20), whose index counts individual broken bonds. The magnetization also agrees through order 30 with [Vohwinkel, Table 2](https://arxiv.org/pdf/hep-lat/9211052#page=6), which extends to 32.
 
 ## From integer coefficients to the transition
+
+[Thermal conversion](Thermal.md) changes the expansion variable to $\tanh K$. [Zero-field completion](Completion.md) recovers the field dependence through thermal order 27. The [two additional magnetic orders](../theory/Crossing.md) also allow a comparison of predictions made at order 23.
 
 Run `python phase.py` to reproduce [phase.csv](phase.csv). Each $n$ uses exactly the rows through $j=n-1$. The [derivation](../theory/Phase.md) relates the resulting polynomial to susceptibility and spontaneous magnetization. The bracket columns refer to one root of a finite polynomial in $X=e^{-4K}$. They do not bracket the physical critical coupling.
 
@@ -142,7 +195,7 @@ The second algorithm uses occupation odds after one vertex deletion, as describe
 ```sh
 g++ -std=c++17 -O3 series.cpp -o series
 ./series 15 > order15.csv
-head -n 188 order23.csv | cmp - order15.csv
+head -n 188 order25.csv | cmp - order15.csv
 ```
 
-Both methods give the same 187 nonzero coefficients. The full order-23 table is the input to the pressure calculation.
+Both methods give the same 187 nonzero coefficients.

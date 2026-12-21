@@ -4,11 +4,11 @@ Can fixed lattice coefficients be used to distinguish a divergent zero-field res
 
 ## A polynomial sequence
 
-Let $X=e^{-4K}$ and let $c_j(K)$ be the cosine moments of the thermodynamic Lee–Yang angle measure in [Pressure.md](Pressure.md). In terms of the [integer coefficients](../series/order23.csv), $c_j=\sum_l C_{jl}X^{3j-l}$. Define
+Let $X=e^{-4K}$ and let $c_j(K)$ be the cosine moments of the thermodynamic Lee–Yang angle measure in [Pressure.md](Pressure.md). In terms of the [integer coefficients](../series/order25.csv), $c_j=\sum_l C_{jl}X^{3j-l}$. Define
 $$
  R_n(K)=1+2\sum_{j=1}^{n-1}(1-j/n)^2c_j(K),\qquad P_n(X)=n^2R_n(K).
 $$
-Thus $P_n$ has integer coefficients and degree at most $3(n-1)$. All statements at general $n$ refer to the infinite sequence of stabilized lattice coefficients, available in principle by the finite deletion recurrence. The computed table stops at $n=24$.
+Thus $P_n$ has integer coefficients and degree at most $3(n-1)$. All statements at general $n$ refer to the infinite sequence of stabilized lattice coefficients, available in principle by the finite deletion recurrence. The computed table stops at $n=26$.
 
 For the simple cubic ferromagnet, write $m_+(K)=\lim_{h\downarrow0}m(K,h)$, and where this vanishes write $\chi(K)=\lim_{h\downarrow0}m(K,h)/h$ in the extended reals. Then
 
@@ -115,9 +115,9 @@ $$
 $$
 The inequality is automatic if $K_n\le K_c$. Since $K_n\to K_c$, the running maxima of $L_n$ converge to $K_c$ from below. A lower bound can be rounded using the upper endpoint of the bracket in $X$. The finite estimates here are weak. For example, summing the paths of a high-temperature expansion gives the elementary $K_c\ge\operatorname{arctanh}(1/5)$, already better than $L_{24}$. Indeed the sum of two-point correlations on a free box is bounded by the sum of self-avoiding path weights using the path extraction in the high-temperature expansion. There are at most $6\cdot 5^{j-1}$ paths of length $j$. Finite susceptibility for $\tanh K<1/5$ follows, excluding spontaneous magnetization there by GHS. The convergent sequence does not establish a new numerical record.
 
-## 5. What order 23 resolves
+## 5. What order 25 resolves
 
-[phase.py](../series/phase.py) computes the polynomial sums directly from the table. For each $2\le n\le24$ it counts roots of $P_n^2-n^3$ in $(0,1)$ using Descartes' rule after mapping $X=y/(1+y)$ and subdividing dyadically until each interval has zero or one variation. Splitting roots are counted separately. The same procedure applied to $P_n'$ finds no interior roots for those orders. There is exactly one crossing at each computed order. The [data](../series/phase.csv) include integer numerators and a common denominator for the two endpoints of each bracket in $X$. The conversion to $K$ and the samples are numerical.
+[phase.py](../series/phase.py) computes the polynomial sums directly from the table. For each $2\le n\le26$ it counts roots of $P_n^2-n^3$ in $(0,1)$ using Descartes' rule after mapping $X=y/(1+y)$ and subdividing dyadically until each interval has zero or one variation. Splitting roots are counted separately. The same procedure applied to $P_n'$ finds no interior roots for those orders. There is exactly one crossing at each computed order. The [data](../series/phase.csv) include integer numerators and a common denominator for the two endpoints of each bracket in $X$. The conversion to $K$ and the samples are numerical.
 
 | $n$ | Crossing $K_n$ | $R_n$ at fixed $K=0.221654626$ |
 |---:|---:|---:|
@@ -125,8 +125,9 @@ The inequality is automatic if $K_n\le K_c$. Since $K_n\to K_c$, the running max
 | 6 | 0.106412553 | 0.854018856 |
 | 12 | 0.135202818 | 0.770239732 |
 | 24 | 0.157191367 | 0.686236381 |
+| 26 | 0.159330412 | 0.676745769 |
 
-The printed lower bounds use decimal approximations of the formula in Section 4. The displacement of the last crossing from the Monte Carlo estimate is about $0.0645$. For $1/3<s<1$ the [susceptibility bound](Susceptibility.md) now shows that every root lies on the high-temperature side for large enough $n$ and identifies the moving response it targets. For $n=24$, [support and moment bounds](../series/Gap.md) place the true susceptibility between $4.8500$ and $5.0947$. The [finite graph counterexample](Monotonicity.md) limits arguments based on ferromagnetic monotonicity. A [weighted moment ratio](Weighted.md) instead characterizes regular variation at fixed coupling.
+The printed lower bounds use decimal approximations of the formula in Section 4. The displacement of the order-23 crossing from the Monte Carlo estimate is about $0.0645$. For $1/3<s<1$ the [susceptibility bound](Susceptibility.md) now shows that every root lies on the high-temperature side for large enough $n$ and identifies the moving response it targets. For $n=24$, [support and moment bounds](../series/Gap.md) place the true susceptibility between $4.8500$ and $5.0947$. The [finite graph counterexample](Monotonicity.md) limits arguments based on ferromagnetic monotonicity. A [weighted moment ratio](Weighted.md) instead characterizes regular variation at fixed coupling.
 
 ## References
 

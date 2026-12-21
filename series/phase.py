@@ -10,7 +10,7 @@ from decimal import Decimal as D, getcontext
 
 getcontext().prec=80
 HERE=Path(__file__).resolve().parent
-with (HERE/'order23.csv').open() as f:
+with (HERE/'order25.csv').open() as f:
     terms=[tuple(map(int,row)) for row in list(csv.reader(f))[1:]]
 
 
@@ -89,7 +89,7 @@ def main():
             rcrit=root_count([i*c for i,c in enumerate(p)][1:])
             low=K*max(D(0),1-D(9)*(n*n+1)/(4*n**3)).sqrt()
             w.writerow([n,len(p)-1,v,rcrit,l,r,d,f'{K:.16f}',f'{low:.16f}']+[f'{u:.16f}' for u in values])
-            if n in (3,6,12,24):
+            if n in (3,6,12,24,26):
                 print(f'n={n:2d}   K_cross={K:.9f}   R_n(0.221654626)={values[3]:.9f}')
 
 

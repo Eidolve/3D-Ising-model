@@ -74,7 +74,7 @@ def rounded(x,up=False,digits=10):
 
 
 def main():
-    with (BASE/'order23.csv').open() as f:
+    with (BASE/'order25.csv').open() as f:
         terms=[tuple(map(int,r)) for r in list(csv.reader(f))[1:]]
     for x in ('0.536625','0.532098'):
         lo,hi=limits(F(x),terms,12)
@@ -84,14 +84,14 @@ def main():
         w.writerow(['n','order','X_lower','X_upper','support_lower','chi_lower','chi_upper'])
         for row in csv.DictReader(f):
             n=int(row['n'])
-            if n not in (6,12,18,24):
+            if n not in (6,12,18,24,26):
                 continue
             # GKS lets us replace the endpoints with small outward rationals.
             scale=10**9
             D=int(row['denominator'])
             L=F(int(row['X_left_num'])*scale//D,scale)
             R=F(-(-int(row['X_right_num'])*scale//D),scale)
-            for r in sorted({n//2,12}):
+            for r in sorted({n//2,12,13}):
                 lo=limits(R,terms,r)[0]
                 hi=limits(L,terms,r)[1]
                 # Use the smaller support bound over the entire X interval.

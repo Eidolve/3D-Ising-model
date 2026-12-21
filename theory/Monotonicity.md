@@ -1,6 +1,6 @@
 # A finite region of the cubic lattice where the positive mean decreases
 
-For the full translation-invariant cubic lattice, the [computed means](Phase.md) $R_n$ increase with $K$ through $n=24$. Can this monotonicity follow from an inequality valid on every finite ferromagnet? The following construction rules this out even for connected induced subgraphs of $\mathbb Z^3$, with one common nearest-neighbour coupling and free boundaries. It leaves the full lattice question open.
+For the full translation-invariant cubic lattice, the [computed means](Phase.md) $R_n$ increase with $K$ through $n=26$. Can this monotonicity follow from an inequality valid on every finite ferromagnet? The following construction rules this out even for connected induced subgraphs of $\mathbb Z^3$, with one common nearest-neighbour coupling and free boundaries. It leaves the full lattice question open.
 
 ## Two blocks and a thin path
 

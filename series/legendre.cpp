@@ -1,5 +1,8 @@
 // Formal local-density inversion on rectangular pieces of the cubic lattice.
-// generate.py supplies an odd prime < 2^29 and the number of interpolation points.
+// generate.py supplies primes just below 2^29 and the number of transfer evaluations.
+#ifdef __BMI2__
+#include <immintrin.h>
+#endif
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -19,7 +22,7 @@ constexpr bool square = true;
 #else
 constexpr bool square = false;
 #endif
-static_assert(2 <= N && N <= (square ? 25 : 23));
+static_assert(2 <= N && N <= 25);
 
 Word prime, inverse[N+1];
 inline Word add(Word a, Word b) {
@@ -221,6 +224,134 @@ void vertical(std::vector<Series>& x, int area, Word v, bool middle=false) {
             }
 }
 
+// The moduli in generate.py are 2^29 minus a small positive integer.
+// Two folds suffice for a sum of two products, keeping the reduction vectorizable.
+inline Word fold2(Wide x) {
+    constexpr Word radix=1u<<29;
+    Word delta=radix-prime;
+    Wide y=(x&(radix-1))+Wide(Word(x>>29))*delta;
+    Word z=Word(y&(radix-1))+Word(y>>29)*delta;
+    return z>=prime ? z-prime : z;
+}
+inline int placebits(int index,int mask) {
+#ifdef __BMI2__
+    return _pdep_u32(index,mask);
+#else
+    int out=0;
+    for(;mask;mask&=mask-1,index>>=1)if(index&1)out|=mask&(-mask);
+    return out;
+#endif
+}
+
+// Adjacent sites differ in their coordinate sum by exactly one. Stop on the
+// central plane, leaving out the fields of this plane until the final product.
+Series diagonal(Index dims,const std::vector<Series>& f,Word v) {
+    std::vector<Index> sites;
+    int half=(dims[0]+dims[1]+dims[2]-3)/2;
+    for(int d=0;d<=2*half;++d)
+        for(int x=dims[0]-1;x>=0;--x)
+            for(int y=dims[1]-1;y>=0;--y)
+                if(0<=d-x-y && d-x-y<dims[2])sites.push_back({x,y,d-x-y});
+    int n=int(sites.size());
+    std::vector<int> last(n);
+    auto near=[&](int i,int j) {
+        int d=0;
+        for(int k=0;k<3;k++) d+=std::abs(sites[i][k]-sites[j][k]);
+        return d==1;
+    };
+    for(int i=0;i<n;++i) for(int j=i+1;j<n;++j) if(near(i,j)) last[i]=j;
+    std::vector<int> active;
+    std::vector<Series> x(1), tmp;
+    x[0][0]=1;
+    Word powers[]={1,v,mul(v,v),mul(mul(v,v),v)};
+    for(int t=0;t<n;++t) {
+        Index site=sites[t];
+        int depth=site[0]+site[1]+site[2];
+        if(depth>half)break;
+        bool middle=depth==half;
+        int keep=0, nbr=0, d=0, midbits=0;
+        std::vector<int> next;
+        for(int j=0;j<int(active.size());++j) {
+            int a=active[j];
+            if(last[a]==t) {++d;continue;}
+            int b=1<<next.size();
+            if(near(a,t))nbr|=b;
+            auto c=sites[a];
+            if(c[0]+c[1]+c[2]==half)midbits|=b;
+            keep|=1<<j;
+            next.push_back(a);
+        }
+        int end=1<<next.size(), drop=(int(x.size())-1)^keep;
+        int extra[8]={};
+        for(int i=1;i<(1<<d);++i)extra[i]=placebits(i,drop);
+        tmp.resize(end*2);
+        const Series& h=f[position(site,dims)];
+        for(int i=0;i<end;++i) {
+            int old=placebits(i,keep), contacts=__builtin_popcount(i&nbr);
+            int lo=__builtin_popcount(i&~midbits),hi=N-__builtin_popcount(i&midbits);
+            const Series& a=x[old];
+            Series& out0=tmp[i];
+            Series& out1=tmp[i+end];
+            for(int j=0;j<lo;++j) out0[j]=out1[j]=0;
+            Word m0=powers[contacts];
+            Series raw;
+            Series& out=middle?out1:raw;
+            if(d==1) {
+                const auto& b=x[old+drop];
+                Word m1=powers[contacts+1];
+                for(int j=lo;j<=hi;++j) {
+                    Word u=a[j],w=b[j];
+                    out0[j]=add(u,w);
+                    out[j]=fold2(Wide(u)*m0+Wide(w)*m1);
+                }
+            } else if(d==0) {
+                for(int j=lo;j<=hi;++j) {
+                    out0[j]=a[j];
+                    out[j]=fold2(Wide(a[j])*m0);
+                }
+            } else {
+                for(int j=lo;j<=hi;++j) {
+                    Word u=a[j];
+                    Wide w=Wide(u)*m0;
+                    for(int l=1;l<(1<<d);++l) {
+                        Word r=x[old+extra[l]][j];
+                        u=add(u,r);
+                        w+=Wide(r)*powers[contacts+__builtin_popcount(l)];
+                    }
+                    out0[j]=u;
+                    out[j]=w%prime;
+                }
+            }
+            if(!middle) {
+                for(int j=lo+1;j<=N;++j) {
+                    Wide s=0;
+                    for(int k=lo;k<j;++k) s+=Wide(raw[k])*h[j-1-k];
+                    out1[j]=s%prime;
+                }
+                out1[lo]=0;
+            }
+        }
+        next.push_back(t);
+        active.swap(next);
+        x.swap(tmp);
+    }
+    // The middle-plane reflection reverses the index order on the plane.
+    // It pairs complementary locations, preserving their spin values.
+    std::vector<Series> fields(x.size());
+    fields[0][0]=1;
+    Series z;
+    for(int s=0;s<int(x.size());++s) {
+        int k=__builtin_popcount(s);
+        if(s)fields[s]=product(fields[s&(s-1)],f[position(sites[active[__builtin_ctz(s)]],dims)],N-k);
+        int t=0;
+        for(int j=0;j<int(active.size());++j)t=t*2+((s>>j)&1);
+        if(t<s) continue;
+        auto val=product(product(x[s],x[t],N-k),fields[s],N-k);
+        for(int j=k;j<=N;++j)z[j]=add(z[j],t==s ? val[j-k]:add(val[j-k],val[j-k]));
+    }
+    return z;
+}
+
 Series box(int a, int b, int c, Word v, const std::vector<Piece>& fit_data) {
     int area=a*b, states=1<<area;
     std::vector<Series> f(area*c);
@@ -231,69 +362,73 @@ Series box(int a, int b, int c, Word v, const std::vector<Piece>& fit_data) {
         h=activity(h);
         logsum=sum(logsum,logarithm(h,N),N);
     }
-    std::vector<Series> x(states), layer(states);
-    Word power[]={1,v,mul(v,v)};
     Series z;
-    for (int i=0;i<(c+1)/2;++i) {
-        const bool middle=2*i+1==c;
-        if (i) vertical(x,area,v,middle);
-        // layer[s] omits the leading power rho^popcount(s).
-        layer[0][0]=1;
-        for(int s=1;s<states;++s) {
-            int t=s&(s-1), j=__builtin_ctz(s);
-            int m=__builtin_popcount(s);
-            int h=(j%a+1<a && (t&(2<<j)))+(j+a<area && (t&(1<<(j+a))));
-            Series& r=layer[s];
-            const auto& left=layer[t];
-            const auto& right=f[i*area+j];
-            for(int k=0;k<=N-m;++k) {
-                Wide u=0;
-                for(int l=0;l<=k;++l) u+=Wide(left[l])*right[k-l];
-                r[k]=mul(u%prime,power[h]);
-            }
-        }
-        if(!i) {
-            for(int s=0;s<states;++s) {
-                int m=__builtin_popcount(s);
-                for(int k=m;k<=N;++k) x[s][k]=layer[s][k-m];
-            }
-        } else if (!middle) {
+    if (a*b>=18 && (a+b+c)%2) {
+        z=diagonal({a,b,c},f,v);
+    } else {
+        std::vector<Series> x(states), layer(states);
+        Word power[]={1,v,mul(v,v)};
+        for (int i=0;i<(c+1)/2;++i) {
+            const bool middle=2*i+1==c;
+            if (i) vertical(x,area,v,middle);
+            // layer[s] omits the leading power rho^popcount(s).
+            layer[0][0]=1;
             for(int s=1;s<states;++s) {
+                int t=s&(s-1), j=__builtin_ctz(s);
                 int m=__builtin_popcount(s);
-                for(int k=N-m;k>=0;--k) {
+                int h=(j%a+1<a && (t&(2<<j)))+(j+a<area && (t&(1<<(j+a))));
+                Series& r=layer[s];
+                const auto& left=layer[t];
+                const auto& right=f[i*area+j];
+                for(int k=0;k<=N-m;++k) {
                     Wide u=0;
-                    for(int l=0;l<=k;++l) u+=Wide(x[s][l])*layer[s][k-l];
-                    x[s][k+m]=u%prime;
+                    for(int l=0;l<=k;++l) u+=Wide(left[l])*right[k-l];
+                    r[k]=mul(u%prime,power[h]);
                 }
-                for(int k=0;k<m;++k)x[s][k]=0;
             }
-        } else {
-            // Mirror two equal half-cylinders across the middle layer.
+            if(!i) {
+                for(int s=0;s<states;++s) {
+                    int m=__builtin_popcount(s);
+                    for(int k=m;k<=N;++k) x[s][k]=layer[s][k-m];
+                }
+            } else if (!middle) {
+                for(int s=1;s<states;++s) {
+                    int m=__builtin_popcount(s);
+                    for(int k=N-m;k>=0;--k) {
+                        Wide u=0;
+                        for(int l=0;l<=k;++l) u+=Wide(x[s][l])*layer[s][k-l];
+                        x[s][k+m]=u%prime;
+                    }
+                    for(int k=0;k<m;++k)x[s][k]=0;
+                }
+            } else {
+                // Mirror two equal half-cylinders across the middle layer.
+                for(int s=0;s<states;++s) {
+                    int m=__builtin_popcount(s);
+                    auto sq=product(x[s],x[s],N-m);
+                    auto contribution=product(sq,layer[s],N-m);
+                    for(int k=m;k<=N;++k) z[k]=add(z[k],contribution[k-m]);
+                }
+            }
+        }
+        if (!(c%2)) {
+            // Sum over subsets of occupied vertical bonds at the mirror.
+            for(int bit=1;bit<states;bit*=2)
+                for(int s=0;s<states;++s) if(!(s&bit))
+                    x[s]=sum(x[s],x[s|bit],N);
+            Word p[N+1]={1};
+            for(int k=1;k<=N;++k)p[k]=mul(p[k-1],sub(v,1));
             for(int s=0;s<states;++s) {
                 int m=__builtin_popcount(s);
-                auto sq=product(x[s],x[s],N-m);
-                auto contribution=product(sq,layer[s],N-m);
-                for(int k=m;k<=N;++k) z[k]=add(z[k],contribution[k-m]);
+                for(int k=2*m;k<=N;++k) {
+                    Wide u=0;
+                    for(int l=m;l<=k-m;++l) u+=Wide(x[s][l])*x[s][k-l];
+                    z[k]=add(z[k],mul(u%prime,p[m]));
+                }
             }
+        } else if(c==1) {
+            for (auto& e:x) z=sum(z,e,N);
         }
-    }
-    if (!(c%2)) {
-        // Sum over subsets of occupied vertical bonds at the mirror.
-        for(int bit=1;bit<states;bit*=2)
-            for(int s=0;s<states;++s) if(!(s&bit))
-                x[s]=sum(x[s],x[s|bit],N);
-        Word p[N+1]={1};
-        for(int k=1;k<=N;++k)p[k]=mul(p[k-1],sub(v,1));
-        for(int s=0;s<states;++s) {
-            int m=__builtin_popcount(s);
-            for(int k=2*m;k<=N;++k) {
-                Wide u=0;
-                for(int l=m;l<=k-m;++l) u+=Wide(x[s][l])*x[s][k-l];
-                z[k]=add(z[k],mul(u%prime,p[m]));
-            }
-        }
-    } else if(c==1) {
-        for (auto& e:x) z=sum(z,e,N);
     }
     Series excess=logarithm(z,N);
     for(int k=1;k<=N;++k) {
@@ -335,10 +470,15 @@ Series bulk(Word v) {
 int main(int argc, char** argv) {
     if (argc != 3) return 1;
     prime = std::atoi(argv[1]);
+    if(prime >= (1u<<29) || prime < (1u<<29)-128) return 2;
     inverse[1] = 1;
     for (int i=2; i<=N; ++i) inverse[i] = prime-mul(prime/i,inverse[prime%i]);
     for (int v=0; v<std::atoi(argv[2]); ++v) {
-        Series result = bulk(v);
+        // V=1 is the independent-site limit.
+        Series result;
+        if (v==1) {
+            for (int k=1;k<=N;++k) result[k]=k%2 ? 1 : prime-1;
+        } else result=bulk(v);
         for (int i=1; i<=N; ++i) std::printf("%u%c",result[i],i==N?'\n':' ');
     }
 }

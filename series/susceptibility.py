@@ -1,6 +1,6 @@
 """Inverse Lee--Yang moments at the order-23 crossing and two controls.
 
-Put this file next to order23.csv and phase.py. All inequalities used in
+Put this file next to order25.csv and phase.py. All inequalities used in
 the result are evaluated over the rationals. Decimal printouts are labels.
 """
 from fractions import Fraction as F
