@@ -80,14 +80,15 @@ def main():
     grid=['0','0.12','0.2','0.221654626','0.24','0.32','0.5']
     with (HERE/'phase.csv').open('w',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
-        w.writerow(['n','degree','roots_in_unit_interval','derivative_roots_in_unit_interval','X_left_num','X_right_num','denominator','K_cross']+
+        w.writerow(['n','degree','roots_in_unit_interval','derivative_roots_in_unit_interval','X_left_num','X_right_num','denominator','K_cross','L_n_approx']+
                    ['R_at_'+k for k in grid])
         for n in range(2,max(j for j,_,_ in terms)+2):
             p=poly(n)
             v,l,r,d,K=crossing(p,n)
             values=[at(p,(-4*D(k)).exp())/n**2 for k in grid]
             rcrit=root_count([i*c for i,c in enumerate(p)][1:])
-            w.writerow([n,len(p)-1,v,rcrit,l,r,d,f'{K:.16f}']+[f'{u:.16f}' for u in values])
+            low=K*max(D(0),1-D(9)*(n*n+1)/(4*n**3)).sqrt()
+            w.writerow([n,len(p)-1,v,rcrit,l,r,d,f'{K:.16f}',f'{low:.16f}']+[f'{u:.16f}' for u in values])
             if n in (3,6,12,24):
                 print(f'n={n:2d}   K_cross={K:.9f}   R_n(0.221654626)={values[3]:.9f}')
 

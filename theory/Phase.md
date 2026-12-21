@@ -92,7 +92,30 @@ $$
 $$
 For large $n$ every crossing with $n^{-s}$ therefore lies in $(K_-,K_+)$. The argument needs no monotonicity of the polynomials. A sequence converging to $K_c$ without a computable two-sided rate is not a finite-size enclosure of $K_c$.
 
-## 4. What order 23 resolves
+## 4. A finite lower bound from each crossing
+
+One direction can be made effective. For $x=n^2t$ we have the explicit kernel bound
+$$
+ H_n(\theta)\ge \frac{2n}{3(1+x)}.
+$$
+Indeed $1-\cos(j\theta)\le 2j^2t$ gives $b_k\ge k^2-(k^4-k^2)t/3$ by expanding the square. In $2\sum_{k=1}^n b_k-b_n$ all weights are positive. Summing the power polynomials gives
+$$
+ H_n\ge \frac{2n^2+1}{3n}-\frac{2(n^4-1)t}{15n}
+ \ge n(2/3-2x/15).
+$$
+This suffices when $0\le x\le4$. For $x\ge4$ the trigonometric formula gives $H_n\ge 3n/(4x)$.
+
+At $h=\operatorname{arsinh}(1/n)$ the magnetic kernel is $n\sqrt{1+n^{-2}}/(1+x)$. Therefore
+$$
+ m_+(K)\le\tfrac32\sqrt{1+n^{-2}}\ R_n(K).
+$$
+The mean-field lower bound of [2, Theorem 2.1] is $m_+(K)^2\ge 1-(K_c/K)^2$ when $K>K_c$. Combining, every crossing $K_n$ at $s=1/2$ obeys
+$$
+ \boxed{\displaystyle K_c\ \ge\ L_n=K_n\sqrt{\max\{0,1-\tfrac9{4n}(1+n^{-2})\}}.}
+$$
+The inequality is automatic if $K_n\le K_c$. Since $K_n\to K_c$, the running maxima of $L_n$ converge to $K_c$ from below. A lower bound can be rounded using the upper endpoint of the bracket in $X$. The finite estimates here are weak. For example, summing the paths of a high-temperature expansion gives the elementary $K_c\ge\operatorname{arctanh}(1/5)$, already better than $L_{24}$. Indeed the sum of two-point correlations on a free box is bounded by the sum of self-avoiding path weights using the path extraction in the high-temperature expansion. There are at most $6\cdot 5^{j-1}$ paths of length $j$. Finite susceptibility for $\tanh K<1/5$ follows, excluding spontaneous magnetization there by GHS. The convergent sequence does not establish a new numerical record.
+
+## 5. What order 23 resolves
 
 [phase.py](../series/phase.py) computes the polynomial sums directly from the table. For each $2\le n\le24$ it counts roots of $P_n^2-n^3$ in $(0,1)$ using Descartes' rule after mapping $X=y/(1+y)$ and subdividing dyadically until each interval has zero or one variation. Splitting roots are counted separately. The same procedure applied to $P_n'$ finds no interior roots for those orders. There is exactly one crossing at each computed order. The [data](../series/phase.csv) include integer numerators and a common denominator for the two endpoints of each bracket in $X$. The conversion to $K$ and the samples are numerical.
 
@@ -103,7 +126,7 @@ For large $n$ every crossing with $n^{-s}$ therefore lies in $(K_-,K_+)$. The ar
 | 12 | 0.135202818 | 0.770239732 |
 | 24 | 0.157191367 | 0.686236381 |
 
-The displacement of the last crossing from the Monte Carlo estimate is about $0.0645$. The choice $s=1/2$ forces an approach from the small-response side if the critical decay exponent is less than $1/2$ and the finite polynomials increase in $K$. Neither monotonicity at all orders nor a convergence rate is used. The sequence can separate phases asymptotically but gives a poor numerical critical point at these orders. It leaves the large-order growth problem explicit.
+The printed lower bounds use decimal approximations of the formula in Section 4. The displacement of the last crossing from the Monte Carlo estimate is about $0.0645$. The choice $s=1/2$ forces an approach from the small-response side if the critical decay exponent is less than $1/2$ and the finite polynomials increase in $K$. Neither monotonicity at all orders nor a convergence rate is used. The sequence can separate phases asymptotically but gives a poor numerical critical point at these orders. It leaves the large-order growth problem explicit.
 
 ## References
 
