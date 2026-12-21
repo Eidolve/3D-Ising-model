@@ -144,10 +144,10 @@ def bounds(K,G,B,n,h):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--table',default='../series/order23.csv')
+    parser.add_argument('--table',default='../series/order25.csv')
     parser.add_argument('--K',nargs='+',default=['0.12','0.2','0.221654626','0.24','0.32','0.5'])
     parser.add_argument('--field',nargs='+',default=['0','0.01','0.05','0.1','0.2','0.5','1'])
-    parser.add_argument('--nodes',type=int,nargs='+',default=[2,4,6,8,10,12])
+    parser.add_argument('--nodes',type=int,nargs='+',default=[2,4,6,8,10,12,13])
     parser.add_argument('--out',default='bounds.csv')
     args=parser.parse_args()
     with open(args.out,'w',newline='') as file:

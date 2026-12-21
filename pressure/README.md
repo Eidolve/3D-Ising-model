@@ -10,9 +10,11 @@ python transverse.py --K 0.12 0.2 0.221654626 0.24 0.32 0.5
 python summarize.py
 ```
 
-* pressure.py evaluates [Lee–Yang moment bounds](../theory/Pressure.md) at several orders. The integer input is [order23.csv](../series/order23.csv). Its output bounds.csv records the Gauss node count $n$, using orders through $2n-1$.
+* pressure.py evaluates [Lee–Yang moment bounds](../theory/Pressure.md) at several orders. The integer input is [order25.csv](../series/order25.csv). Its output bounds.csv records the Gauss node count $n$, using orders through $2n-1$.
 * strip.py adds two geometric bounds at the highest order, producing combined.csv. tilted.py adds a rotated 18-site upper bound, producing tilted.csv.
 * transverse.py compiles a zero-field C++17 calculation. Its [transverse sweep and 25-site quotient](../theory/Transverse.md) produce transverse.csv. The second pair of bounds is sometimes weaker, so summarize.py keeps the tighter endpoint on each side.
+
+Replacing the first 23 moments with the first 25, holding the geometric calculations fixed, tightened 31 of 42 pressure intervals and 36 of 42 magnetization intervals at the printed precision. None widened. At $K=0.221654626$ the pressure width at $h=0.2$ decreased from $4.724437$ to $1.957416$ in units of $10^{-6}$. At zero field the active pressure endpoints still come from the geometry. The [earlier table](https://github.com/Eidolve/3D-Ising-model/blob/d822332063ba97bd228ec2bccc747f2f1c039db5/pressure/pressure.csv) uses the same grid.
 
 The intermediate CSV files are regenerated locally. The final endpoints are numerical evaluations of inequalities using interval arithmetic and binary64 assumptions detailed in the linked derivations. They are not confidence intervals. Moment calculations need a positive $K$. The geometric scripts use the documented moderate range of fields and couplings.
 
