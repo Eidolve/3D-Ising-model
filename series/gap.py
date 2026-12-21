@@ -76,6 +76,9 @@ def rounded(x,up=False,digits=10):
 def main():
     with (BASE/'order23.csv').open() as f:
         terms=[tuple(map(int,r)) for r in list(csv.reader(f))[1:]]
+    for x in ('0.536625','0.532098'):
+        lo,hi=limits(F(x),terms,12)
+        print(x,rounded(lo),rounded(hi,True))
     with (BASE/'phase.csv').open() as f, (BASE/'gap.csv').open('w',newline='') as out:
         w=csv.writer(out,lineterminator=chr(10))
         w.writerow(['n','order','X_lower','X_upper','support_lower','chi_lower','chi_upper'])

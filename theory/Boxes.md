@@ -59,6 +59,8 @@ This decays exponentially for fixed $K>K_c$ by [Duminil-Copin, Goswami and Raouf
 
 A positive layer transfer computes each of the four cuboids with at most $2^{b^2}$ states and $O(b^3 2^{b^2})$ arithmetic operations. For $b=2a$ the free-boundary estimate at criticality therefore gives additive pressure error $\varepsilon$ with $\exp(O(1/\varepsilon))$ arithmetic operations. Away from the critical point, using free faces at $h\ne0$ or $K<K_c$, and plus faces in the ordered zero-field phase, gives $\exp(O(\log^2(1/\varepsilon)))$ at fixed parameters. These are sufficient costs for direct box transfers given the applicable regime and constants. They do not address bit complexity or optimal general algorithms.
 
+[A second construction](SlabBounds.md) replaces the error prefactor by choosing boundary conditions individually for each signed term. It yields a direct interval from finite cuboids.
+
 ## Numerical comparison
 
 The zero-field [program](../pressure/boxes.cpp) computes both choices with the same layer transfer. Global spin reversal halves the number of stored entries for free faces. For plus faces the program keeps both orientations and includes every exterior bond.

@@ -17,6 +17,8 @@ In particular, at criticality the classical pointwise bound $G_K(r)\le C/r$ yiel
 
 The trial state giving $b_{2n+1}$ is the **free slab** of depth $n$ above a physical layer. It has an explicit two-dimensional tensor representation with bond dimension at most $2^{n+1}$, so its per-site variational error is $O((\log D)^{-2})$ for available bond dimension $D$. There is no boundary assignment to optimize. Contraction of the resulting two-dimensional network can still be expensive.
 
+[Mixed caps](SlabBounds.md) give a computable upper endpoint as well. Under additional critical lattice estimates the rate for the free trial sharpens to cubic decay.
+
 ## 1. A finite cylinder and its surface term
 
 Work first with a free square cross-section $S$ of side $L$, $N=L^2$. With the sum over in-plane edges counted once, put
