@@ -60,13 +60,21 @@ $$
 
 The decimal coupling is taken from a [Monte Carlo estimate](https://arxiv.org/abs/1806.03558), with no assertion that it equals $K_c$. The intervals use arithmetic assumptions specified in the calculation notes. [Four free boxes](theory/Boxes.md) give a separate approximation with controlled surface cancellation.
 
-## 3. Reproduce the calculations
+## 3. Can the same coefficients locate the transition?
+
+[A positive polynomial sequence](theory/Phase.md) turns the first $n-1$ cosine moments into
+$$
+ R_n(K)=1+2\sum_{j=1}^{n-1}(1-j/n)^2 c_j(K).
+$$
+In the high-temperature phase $nR_n$ converges to the susceptibility. At criticality $R_n$ vanishes while $nR_n$ diverges. In the ordered phase $R_n$ converges to the spontaneous magnetization. As a consequence every sequence of solutions of $R_n(K)=1/\sqrt n$ converges to $K_c$. This uses classical results about the transition. It supplies no finite-order error bar for $K_c$. In fact the [last available crossing](series/phase.csv) at $n=24$ is about $0.15719$, far from the Monte Carlo estimate. The growth rate of the exact polynomials at large order remains the key unknown for this approach.
+
+## 4. Reproduce the calculations
 
 Python 3.10 or later and a GNU C++17 compiler are sufficient. The calculation used Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and mpmath 1.3.0.
 
 ```sh
 python -m pip install -r requirements.txt
-(cd series && python zero_field.py)
+(cd series && python zero_field.py && python phase.py)
 (cd pressure && python pressure.py && python strip.py && python tilted.py && python summarize.py)
 (cd layers && OPENBLAS_NUM_THREADS=1 python greedy.py)
 python geometry/parity.py
@@ -74,9 +82,9 @@ python geometry/parity.py
 
 The quick run reads the included zero-field transverse table and exhaustive boundary table. To regenerate them and the exact expansion use the instructions in [series](series/README.md), [pressure](pressure/README.md) and [layers](layers/README.md). The data include 42 pressure and magnetization intervals, two small complete transfer spectra summarized in [slab.txt](layers/slab.txt), and eight matched-dimension boundary comparisons.
 
-## 4. Separate questions
+## 5. Separate questions
 
-These supplementary drafts do not enter the results in Sections 1–2.
+These supplementary drafts do not enter the results in Sections 1–3.
 
 | Question | What the note uses |
 |---|---|

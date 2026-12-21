@@ -124,6 +124,10 @@ Then $n\ge\min_{1\le a\le s}(a+F_a(s))$. For $s=24,25$ this gives 26 and 27 resp
 
 One additional comparison uses that last fact. At order $y^{26}$ the unknown terms in $(\Lambda_0,M,\chi)$ are proportional to $(1,-48,576)$. Hence the two combinations $M+48\Lambda_0$ and $\chi-576\Lambda_0$ are known there even though the three series separately are incomplete. They equal $-553989882648$ and $9922378979532$, matching Table 2. Both combinations use $c_{23,43}=-3864$ from the final computed order.
 
+## From integer coefficients to the transition
+
+Run `python phase.py` to reproduce [phase.csv](phase.csv). Each $n$ uses exactly the rows through $j=n-1$. The [derivation](../theory/Phase.md) relates the resulting polynomial to susceptibility and spontaneous magnetization. The bracket columns refer to one root of a finite polynomial in $X=e^{-4K}$. They do not bracket the physical critical coupling.
+
 ## Related methods
 
 * [Guttmann and Enting, *Series studies of the Potts model. I. The simple cubic Ising model*](https://arxiv.org/pdf/hep-lat/9212032), equations (2)–(6), give the cuboid weights and the site transfer.
