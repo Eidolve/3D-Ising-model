@@ -61,6 +61,8 @@ This theorem does not establish the displayed expansion for the cubic lattice. I
 | cubic | 18 | 0.22223615 | 0.18762868 | 0.22167552 | 0.20482207 |
 | cubic | 22 | 0.22211542 | 0.18938683 | 0.22167518 | 0.20511628 |
 | cubic | 23 | 0.22209254 | 0.18975012 | 0.22167942 | 0.20476770 |
+| cubic | 24 | 0.22207185 | 0.19008858 | 0.22167728 | 0.20495128 |
+| cubic | 25 | 0.22205294 | 0.19040670 | 0.22167798 | 0.20488253 |
 | square | 23 | 0.44072355 | 0.06648115 | — | — |
 | square | 25 | 0.44073409 | 0.06645491 | — | — |
 
@@ -77,7 +79,20 @@ For a separate lattice with known exact answers, the square-lattice critical cou
 | Cubic in $\log j$ for $q_j$ | $7.87\times10^{-6}$ |
 | Four-order fit, spacing two | $1.43\times10^{-6}$ |
 
-The four-order result was better for all eight cutoffs at this spacing. At $n=18,d=4$ it was worse than both cubic extrapolations. These are retrospective truncations of one table, evaluated at the fitted coupling. They measure local predictability there, not error in the physical critical parameters. At the last fitted coupling $K=0.22167941647158066$, the prediction for the unavailable next moment is $c_{24}\approx-0.00210182015259$.
+The four-order result was better for all eight cutoffs at this spacing. At $n=18,d=4$ it was worse than both cubic extrapolations. These are retrospective truncations of one table, evaluated at the fitted coupling. They measure local predictability there, not error in the physical critical parameters. At the order-23 fitted coupling $K=0.22167941647158066$, the [prediction recorded before the higher orders](https://github.com/Eidolve/3D-Ising-model/blob/0e92a324997965a5fa139ae9a042d3a0d9c4b878/series/crossing.csv) was $c_{24}\approx-0.00210182015259$. The independent order-25 calculation gives $-0.00210182016610$ there. This is a relative error of $6.43\times10^{-9}$.
+
+## Why accurate prediction does not locate the transition
+
+Hold each candidate $K$ fixed. Use only $q_{19},q_{21},q_{23}$ to solve for $a,b,w$. Predict $c_{24}$ and $c_{25}$ recursively, using the predicted $c_{24}$ to form the next partial sum. The third row reproduces the original spacing-two fit, including its choice of $K$ using $q_{17}$. The other rows isolate the effect of varying $K$ and refitting the three drift parameters. Only the first prediction in the third row was recorded before the two new orders were computed. Run [forecast.py](../series/forecast.py) to reproduce this comparison.
+
+| $K$ | $w$ | $a$ | Signed relative error at 24 | At 25 |
+|---:|---:|---:|---:|---:|
+| 0.221600000 | 0.34347 | 0.21297 | −1.06e−6 | −3.08e−6 |
+| 0.221654626 | 0.46197 | 0.20689 | −3.71e−7 | −1.02e−6 |
+| 0.22167941647 | 0.52505 | 0.20477 | −6.43e−9 | +6.66e−8 |
+| 0.221750000 | 0.74902 | 0.20012 | +1.28e−6 | +3.89e−6 |
+
+The fitted coupling gives smaller errors than the Monte Carlo reference for **both** new orders. Nearby changes in $K$ are largely absorbed by the fitted correction exponent, which changes from 0.34 to 0.75. These predictions reward local regularity of the sequence. They cannot distinguish this effective drift from a true asymptotic scaling law without control of the omitted terms.
 
 ## Reproduce
 
@@ -86,6 +101,7 @@ In the series directory run
 ~~~sh
 python generate.py 25 2 square
 python crossing.py
+python forecast.py
 ~~~
 
-For the square lattice the [cuboid algorithm](../series/README.md) fixes one transverse width to one, counts the two planar orientations of nonsquare rectangles, and replaces the six cubic weights by the four coefficients of $(1-x)^3$. The span, mirror and local inversion arguments restrict to two dimensions. A set of $m$ sites has at most $2m-\lceil2\sqrt m\rceil$ internal edges by counting occupied rows and columns. The cosine moments now use $X^{2j-k}$ instead of $X^{3j-k}$. [square25.csv](../series/square25.csv) contains the resulting 25 orders. The cubic calculation uses the unmodified [order23.csv](../series/order23.csv).
+For the square lattice the [cuboid algorithm](../series/README.md) fixes one transverse width to one, counts the two planar orientations of nonsquare rectangles, and replaces the six cubic weights by the four coefficients of $(1-x)^3$. The span, mirror and local inversion arguments restrict to two dimensions. A set of $m$ sites has at most $2m-\lceil2\sqrt m\rceil$ internal edges by counting occupied rows and columns. The cosine moments now use $X^{2j-k}$ instead of $X^{3j-k}$. [square25.csv](../series/square25.csv) contains the resulting 25 orders. The cubic calculation uses [order25.csv](../series/order25.csv).

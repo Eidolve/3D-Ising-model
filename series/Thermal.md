@@ -39,7 +39,7 @@ $$
 
 These are identities in the high-temperature expansion at $K=0$. The algorithm does not assume that evaluating a finite polynomial at $K_c$ computes the diverging susceptibility there. The response at order $r$ uses no moment beyond $c_r$. For example, writing $f=X^p$ yields $(1-v^2)f'=-4pf$, so an integer recurrence gives every needed coefficient before the finite cosine transform.
 
-The reconstructed $\chi$ agrees term by term through $v^{23}$ with [Butera and Comi, p. 2](https://arxiv.org/pdf/hep-lat/0006009#page=2). The last coefficient is $4006394107568934$. For historical work on conversion between magnetic series see [Butera and Pernici, Section II](https://arxiv.org/pdf/1012.5004#page=3). The [extension to orders 24 and 25](Completion.md) adds published zero-field values, including the two susceptibility coefficients themselves. Only the first 23 orders use the original high-field table alone.
+The reconstructed $\chi$ agrees term by term through $v^{23}$ with [Butera and Comi, p. 2](https://arxiv.org/pdf/hep-lat/0006009#page=2). The last coefficient is $4006394107568934$. For historical work on conversion between magnetic series see [Butera and Pernici, Section II](https://arxiv.org/pdf/1012.5004#page=3). The direct 25-order magnetic computation reproduces all entries through $v^{25}$ of the [earlier reconstruction](Completion.md) that supplemented 23 orders with zero-field data. In the default calculation only columns 26 and 27 require external coefficients.
 
 ## 2. Why the order of arithmetic matters
 
@@ -71,6 +71,8 @@ Use $0.221654626$ as a fixed [Monte Carlo reference](https://arxiv.org/pdf/1806.
 | 23 | 0.221668096 | 0.221668096 | 0.221667703 | 0.221658401 | 0.221667353 |
 | 24 | 0.221667504 | 0.221667504 | 0.221667295 | 0.221657200 | 0.221670026 |
 | 25 | 0.177089149 | 0.221668027 | 0.221666428 | 0.221656884 | 0.221676051 |
+| 26 | 0.221665708 | 0.221665708 | 0.221666020 | 0.221656054 | 0.221666517 |
+| 27 | 0.221662534 | 0.221663603 | 0.221665304 | 0.221656139 | 0.221659284 |
 
 At order 23 the median first poles of the two responses differ by only $7.43\times10^{-7}$, but both exceed the reference by more than $1.27\times10^{-5}$. They share the same coefficients and both are sensitive to corrections to scaling. Their agreement understates the error. At order 25 three of the five ordinary susceptibility fits encounter poles with tiny residues first. The residue restriction removes that catastrophic drift. Across orders 8 to 25 the largest absolute discrepancy of the susceptibility median falls from $0.04457$ to $0.0002642$. The modified ratio in $K$ is competitive without selecting poles. The extrapolated pair can improve the tail of the sequence, but degrades accuracy at low orders and performs much worse on the fourth response.
 
@@ -78,4 +80,4 @@ The estimates do not improve established high-temperature studies. [Butera and C
 
 ## Reproduction
 
-Run `python thermal.py` from this directory. The default regenerates both CSVs including the [two completed columns](Completion.md). Run `python thermal.py --field-only` for the direct 23-order transform and its fits alone. Each invocation replaces those two CSVs. The sample poles use 90-digit Padé coefficients, binary64 candidate locations and high-precision Newton refinement. Displayed decimals describe the numerical fits rather than confidence limits.
+Run `python thermal.py` from this directory. The default regenerates both CSVs including the [two completed columns](Completion.md). Run `python thermal.py --field-only` for the direct 25-order transform, or `python thermal.py order23.csv --field-only` for the original comparison. Each invocation replaces those two CSVs. The sample poles use 90-digit Padé coefficients, binary64 candidate locations and high-precision Newton refinement. Displayed decimals describe the numerical fits rather than confidence limits.

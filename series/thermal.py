@@ -172,7 +172,7 @@ def write(path, extend):
 if __name__=='__main__':
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('path',nargs='?',default=Path(__file__).with_name('order23.csv'))
+    parser.add_argument('path',nargs='?',default=Path(__file__).with_name('order25.csv'))
     parser.add_argument('--field-only',action='store_true',
                         help='Use just the specified table, omitting external orders.')
     args = parser.parse_args()

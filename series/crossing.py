@@ -124,7 +124,7 @@ def main():
         writer.writerow(['dimension','n','stride','pair_K','pair_q','fit_K','correction','magnetic_power','amplitude',
                          'predicted_next','flat_q_next','log_cubic_next','q_cubic_next','actual_next',
                          'rel_prediction','rel_flat','rel_log_cubic','rel_q_cubic'])
-        for dim,file in [(3,'order23.csv'),(2,'square25.csv')]:
+        for dim,file in [(3,'order25.csv'),(2,'square25.csv')]:
             c = coefficients(HERE/file,dim)
             for n in range(12,len(c)):
                 k0 = two_orders(c,n)

@@ -44,7 +44,7 @@ For $r>0$ the known end data respectively fix $\sum_{k=1}^r a_{k,r}/k$ and $\sum
 | 24 | 25 | −18046371823320292038682201047744 |
 | 25 | 25 | 1733924313924232409539562917896 |
 
-This gives the full field dependence of the high-temperature expansion through $v^{25}$. The high-field expansion remains complete through $z^{23}$. In particular $\chi_{24},\chi_{25}$ used as inputs cannot count as predictions of those two orders.
+With only 23 magnetic orders this recovers the field dependence through $v^{25}$. It uses $\chi_{25}$, while $\chi_{24}$ can be reserved for comparison. The [separate calculation of 25 magnetic orders](README.md) later reproduced this triangle exactly without using either external susceptibility.
 
 The fourth derivative $\chi_4=\partial_h^4 p(K,0)$ provides a separate check. For the entire available range $0\le r\le23$, rewriting the result in $K$ instead of $v$ reproduces all 24 coefficients of [Butera and Comi, Section X, spin 1/2](https://arxiv.org/pdf/hep-lat/0204007#page=31). This comparison can be made in rational arithmetic using $v'=1-v^2$, $v(0)=0$. The two following terms in the **$v$ expansion** are
 $$
@@ -53,7 +53,24 @@ $$
 $$
 These follow by multiplying the column for $-\chi_4/2$ in [thermal.csv](thermal.csv) by $-2$. The extension does not use any fourth-derivative values as inputs.
 
-Even if both zero-field inputs are supplied at order 26, one number remains undetermined. The term $\lambda y^{24}(1-y)^2$ changes the fourth field derivative by $24\lambda$ and the coefficient of $u^{52}$ by $\lambda$. Either additional coefficient fixes the entire column. Increasing the order of the ordinary susceptibility alone does not resolve this ambiguity.
+With the original 23 orders, even if both zero-field inputs are supplied at order 26, one number remains undetermined. The term $\lambda y^{24}(1-y)^2$ changes the fourth field derivative by $24\lambda$ and the coefficient of $u^{52}$ by $\lambda$. Either additional coefficient fixes the entire column. Increasing the order of the ordinary susceptibility alone does not resolve this ambiguity.
+
+## The full thermal expansion through order 27
+
+Use the [25-order magnetic table](order25.csv), now $N=25$. At order 26 the pressure alone determines $a_{26,26}$. With $f_{26}=4437596650548$ from [Arisue and Fujiwara, Table I](https://arxiv.org/pdf/hep-lat/0209002#page=3), the inferred $[v^{26}]\chi$ is **397637244058624494**. This agrees exactly with the separate [OEIS A002913 table](https://oeis.org/A002913/b002913.txt), which attributes the higher terms to Fujiwara and Arisue's slides. At order 27 take $f_{27}=0$ by bipartiteness and **use** $\chi_{27}=1839992653230056950$ from that table. The last two entries in the following table therefore depend on that transcription.
+
+| $k$ | $r$ | $a_{k,r}$ |
+|---:|---:|---:|
+| 26 | 26 | 31961020788616126132824678445368 |
+| 26 | 27 | −6643697401379390269471921514716608 |
+| 27 | 27 | 590050684962828392081070227740896 |
+
+The full [integer table](thermal.csv) specifies $m/\tanh h$ through $v^{27}$ at arbitrary field. Recover $B_r$ by $B_r(y)=3(-1)^{r-1}/r-\sum_{k=1}^r a_{k,r}y^k/(2k)$ for $r>0$. In particular
+$$
+ [v^{26}]\chi_4=-3852077758645353228732,\qquad
+ [v^{27}]\chi_4=-19889927636234900242832 .
+$$
+Neither fourth derivative was supplied. At order 28 a single coefficient multiplying $y^{26}(1-y)^2$ remains free even given $f_{28}$ and $\chi_{28}$. This describes a limitation of those data, not a singularity of the model.
 
 ## Matching coefficients as an independent comparison
 
@@ -85,4 +102,4 @@ $$
  C_n=2\cdot6^{n-1}-[w^{n-1}]\phi(w)^{-(n-1)} .
 $$
 
-The order-25 value $C_{25}=239546119516812481$ is positive. This is a finite-order observation. We make no priority claim or inference about all orders. Run `python complete.py` with the original [23-order input](order23.csv) and [thermal.py](thermal.py) in the same directory.
+The last three coefficients are $C_{25}=239546119516812481$, $C_{26}=1411996140762761321$ and $C_{27}=8328698522862556801$. This is a finite-order observation. We make no priority claim or inference about all orders. Run `python complete.py` with both the [23-order input](order23.csv) and [25-order input](order25.csv) alongside [thermal.py](thermal.py) in the same directory.
