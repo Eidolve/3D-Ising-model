@@ -16,11 +16,11 @@ python summarize.py
 
 The intermediate CSV files are regenerated locally. The final endpoints are numerical evaluations of inequalities using interval arithmetic and binary64 assumptions detailed in the linked derivations. They are not confidence intervals. Moment calculations need a positive $K$. The geometric scripts use the documented moderate range of fields and couplings.
 
-The independent [four-cuboid estimate](../theory/Boxes.md) in boxes.csv can be regenerated with
+The independent [comparison of free and aligned faces](../theory/Boxes.md) in boxes.csv can be regenerated with
 
 ```sh
 g++ -std=c++17 -O3 -march=native boxes.cpp -o boxes
 ./boxes > boxes.csv
 ```
 
-It illustrates surface cancellation. Its small-box values are estimates and are omitted from the bounds in pressure.csv.
+The default sweep uses four couplings and both boundary conditions. A single decimal coupling can be passed as the first argument. Its small-box values are estimates and are omitted from the bounds in pressure.csv.
