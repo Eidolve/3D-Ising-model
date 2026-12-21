@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/series/series
+/pressure/boxes
+/pressure/bounds.csv
+/pressure/combined.csv
+/pressure/tilted.csv
