@@ -14,7 +14,12 @@
 using Word = std::uint32_t;
 using Wide = std::uint64_t;
 constexpr int N = ORDER;
-static_assert(2 <= N && N <= 23);
+#ifdef SQUARE
+constexpr bool square = true;
+#else
+constexpr bool square = false;
+#endif
+static_assert(2 <= N && N <= (square ? 25 : 23));
 
 Word prime, inverse[N+1];
 inline Word add(Word a, Word b) {
@@ -172,7 +177,7 @@ void deposit(const Piece& q, Index shape, std::vector<Series>& dest) {
 std::vector<Piece> pieces(Word v) {
     std::vector<Piece> out;
     for (int s=4;s<=fit;++s)
-    for (int a=1;3*a<=s;++a)
+    for (int a=1;3*a<=s && (!square || a==1);++a)
     for (int b=a;a+2*b<=s;++b) {
         int c=s-a-b;
         Index m{a,b,c};
@@ -299,13 +304,15 @@ Series box(int a, int b, int c, Word v, const std::vector<Piece>& fit_data) {
 }
 
 Series bulk(Word v) {
-    constexpr int weights[]={1,-5,10,-10,5,-1};
+    constexpr int cubic_weights[]={1,-5,10,-10,5,-1};
+    constexpr int square_weights[]={1,-3,3,-1};
+    const int* weights=square ? square_weights : cubic_weights;
     auto fit_data=pieces(v);
     Series excess;
-    for (int a=1;3*a<=cut;++a)
+    for (int a=1;3*a<=cut && (!square || a==1);++a)
         for (int b=a;a+2*b<=cut;++b)
-            for (int c=std::max(b,cut-a-b-5);a+b+c<=cut;++c) {
-                int multiplicity=a==c ? 1 : (a==b||b==c?3:6);
+            for (int c=std::max(b,cut-a-b-(square ? 3 : 5));a+b+c<=cut;++c) {
+                int multiplicity=square ? (b==c?1:2) : (a==c ? 1 : (a==b||b==c?3:6));
                 int w=multiplicity*weights[cut-a-b-c];
                 excess=sum(excess,scale(box(a,b,c,v,fit_data),Word(int(prime)+w)%prime,N),N);
             }

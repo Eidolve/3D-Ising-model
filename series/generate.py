@@ -1,4 +1,4 @@
-"""Generate exact cosine-moment polynomials for the cubic Ising ferromagnet."""
+"""Generate exact cosine-moment polynomials for the cubic or square Ising ferromagnet."""
 import csv
 from pathlib import Path
 import subprocess
@@ -6,7 +6,7 @@ import sys
 import tempfile
 import concurrent.futures
 
-# All primes < 2^29 so even 24 unreduced products fit in 64 bits.
+# All primes < 2^29 so even 26 unreduced products fit in 64 bits.
 PRIMES = (536870909,536870879,536870869,536870849,536870839,536870837,536870819)
 
 def interpolate(values, prime):
@@ -21,10 +21,12 @@ def interpolate(values, prime):
         values = [(y-x)*inv%prime for x,y in zip(values,values[1:])]
     return [x%prime for x in coeff]
 
-def generate(binary,n,jobs):
+def generate(binary,n,jobs,square=False):
     # A set of l sites spans at most 3*l-ceil(3*l^(2/3)) edges.
     gap = next(x for x in range(3*n+1) if x**3 >= 27*n*n)
     degree = 3*n-gap
+    if square:
+        degree = 2*n-next(x for x in range(2*n+1) if x*x>=4*n)
     # Rooted deletion majorant gives a coefficient bound below 32**n / 4.
     total, primes = 1,[]
     for p in PRIMES:
@@ -53,15 +55,18 @@ def generate(binary,n,jobs):
 def main():
     n = int(sys.argv[1]) if len(sys.argv)>1 else 23
     jobs = int(sys.argv[2]) if len(sys.argv)>2 else 3
-    if not 2 <= n <= 23:
-        raise SystemExit("Use orders 2 through 23.")
+    square = len(sys.argv)>3 and sys.argv[3]=='square'
+    limit = 25 if square else 23
+    if not 2 <= n <= limit:
+        raise SystemExit(f"Use orders 2 through {limit}.")
     src = Path(__file__).with_name('legendre.cpp')
     with tempfile.TemporaryDirectory() as folder:
         binary = str(Path(folder)/'coefficients')
         subprocess.run(['g++','-O3','-march=native','-std=c++17',f'-DORDER={n}',
-                        str(src),'-o',binary],check=True)
-        rows = list(generate(binary,n,jobs))
-    with open(f'order{n}.csv','w',newline='') as output:
+                        *(['-DSQUARE'] if square else []),str(src),'-o',binary],check=True)
+        rows = list(generate(binary,n,jobs,square))
+    name = 'square' if square else 'order'
+    with open(f'{name}{n}.csv','w',newline='') as output:
         writer = csv.writer(output,lineterminator='\n')
         writer.writerow(['order','power','coefficient'])
         writer.writerows(rows)

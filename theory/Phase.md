@@ -126,7 +126,7 @@ The inequality is automatic if $K_n\le K_c$. Since $K_n\to K_c$, the running max
 | 12 | 0.135202818 | 0.770239732 |
 | 24 | 0.157191367 | 0.686236381 |
 
-The printed lower bounds use decimal approximations of the formula in Section 4. The displacement of the last crossing from the Monte Carlo estimate is about $0.0645$. The choice $s=1/2$ forces an approach from the small-response side if the critical decay exponent is less than $1/2$ and the finite polynomials increase in $K$. Neither monotonicity at all orders nor a convergence rate is used. The sequence can separate phases asymptotically but gives a poor numerical critical point at these orders. It leaves the large-order growth problem explicit.
+The printed lower bounds use decimal approximations of the formula in Section 4. The displacement of the last crossing from the Monte Carlo estimate is about $0.0645$. For $1/3<s<1$ the [susceptibility bound](Susceptibility.md) now shows that every root lies on the high-temperature side for large enough $n$ and identifies the moving response it targets. For $n=24$, [support and moment bounds](../series/Gap.md) place the true susceptibility between $4.8500$ and $5.0947$. The [finite graph counterexample](Monotonicity.md) limits arguments based on ferromagnetic monotonicity. A [weighted moment ratio](Weighted.md) instead characterizes regular variation at fixed coupling.
 
 ## References
 
