@@ -27,14 +27,14 @@ The error below is the loss from $p_{\mathrm{cyl}}$ to the best trial $p_x$ at m
 
 | Geometry of the trial vector | Parameters | Pressure loss in the proposed derivations |
 |---|---|---|
-| Open matrix product state, arbitrary spin order | $0<K\le K_c$, any finite $h$ | $\Theta((1+\log D)^{-1})$ |
+| Open matrix product state, arbitrary spin order | $0<K<\infty$, any finite $h$ | $\Theta((1+\log D)^{-1})$ |
 | Two-dimensional square PEPS | $K=K_c$, $h=0$ | $O((1+\log D)^{-2})$ |
 | Two-dimensional square PEPS | Any other fixed finite $(K,h)$ | $O(D^{-a})$ for some $a>0$ |
 
-The square-network upper bound at the critical point eventually beats the best chain lower bound at the same $D$. This separates **representational accuracy**. Evaluating a two-dimensional network may cost more. The statements give neither a contraction time bound nor the exact optimal PEPS rate.
+At each fixed positive coupling and finite field the square-network upper bound eventually beats the best chain lower bound at the same $D$. This separates **representational accuracy**. Evaluating a two-dimensional network may cost more. The statements give neither a contraction time bound nor the exact optimal PEPS rate.
 
-* [Chain lower bound](theory/Layer.md) — a matching of widely separated bonds forces a loss in the Rayleigh quotient even when the chain can reorder every site. The same obstruction applies to trees of bounded degree.
-* [Matching upper bound](theory/Hierarchical.md) — fix progressively finer separators in deeper layers and propagate the chosen assignments toward the physical layer. The proof at $K_c$ uses the classical infrared bound and covariance comparison.
+* [Chain theorem](theory/Layer.md) — the optimized open-chain pressure has a thermodynamic limit. The [lower bound](theory/Product.md) uses an entropy maximum over spin pairs and shows that each matched crossing bond incurs a mutual information cost. The same obstruction applies to trees of bounded degree.
+* [Matching upper bound](theory/Hierarchical.md) — fix progressively finer separators in deeper layers and propagate the chosen assignments toward the physical layer. The proof at $K_c$ uses the classical infrared bound and covariance comparison. For $K>K_c$ an [aligned hierarchy](theory/OrderedChain.md) uses exponential decay in the pure phase.
 * [Free slabs](theory/Free.md) — the overlap with the Perron vector controls the tail of the surface free energy. A difference of consecutive slab log partition functions converges with error $O(q^{-2})$ or better at criticality.
 * [Nonzero field](theory/Field.md) and [ordered phase](theory/Ordered.md) — coefficient locality and the Lee–Yang circle theorem handle every nonzero field. Aligned planes and truncated correlations handle the ordered zero-field regime. Taking the larger of the free and aligned trial quotients avoids knowing $K_c$ beforehand.
 * [Boundary selection](theory/Spatial.md) — the reflected covariance also bounds the cost of choosing a single bottom configuration. A local choice uses two candidates per spin. The numerical comparison includes free, aligned, greedy and exhaustive choices.
