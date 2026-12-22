@@ -2,6 +2,8 @@
 
 Can fixed lattice coefficients be used to distinguish a divergent zero-field response from spontaneous order? A weighted sum of them has both limits. The construction below uses known properties of the transition. It does not supply an exact evaluation of the critical coupling or the magnetic exponent.
 
+The [two-scale calculation](Intrinsic.md) uses the distance between two subcritical roots to recover thermal laws. A separate [effective interval](Envelope.md) controls the change of coupling in magnetic measurements, with an explicit but large constant. The [finite-order counterexample](Dilation.md) shows why a short table cannot replace a uniform bound.
+
 ## A polynomial sequence
 
 Let $X=e^{-4K}$ and let $c_j(K)$ be the cosine moments of the thermodynamic Lee–Yang angle measure in [Pressure.md](Pressure.md). In terms of the [integer coefficients](../series/order25.csv), $c_j=\sum_l C_{jl}X^{3j-l}$. Define

@@ -21,6 +21,8 @@ $$
  \tag{2}
 $$
 
+[FreeGap.md](FreeGap.md) proves (2) directly from the bulk conditions in item 1 when $p_->1$. This avoids an additional assumption on free slabs in that regime.
+
 For sources of candidate estimates see Huang [1, pair estimates and Theorem 14.8] and Goel [2, Lemma 3.24]. In particular (2) follows from [2, (3.10) and (3.12)] and the bulk pair bound. For each fixed $q$, take $t>0$ sufficiently small there to include $q\le\lfloor t^{-\nu+\alpha_0}\rfloor$. Couplings $K_c$ are allowed since the lemma permits every coupling in $[0,K_c+t]$ with uniform constants. Up to distance $C_0q$ use the bulk upper bound by ferromagnetic monotonicity, summing $Cj A_j$ over lateral radii $j$. Beyond that distance sum $Cj A_q e^{-cj/q}$. Both sums are at most $C' q^2 A_q$. These preprints enter as explicit hypotheses here. The axial comparison $g(\|x\|_1)\le G(x)\le g(\|x\|_\infty)$ and (5) in the companion proof give $A_r\asymp g(r)$ by summing shells.
 
 ## A statistic on separated squares

@@ -30,6 +30,8 @@ For the mixed cap, form $N b_q^{+0}$ by adding one new free layer on the right. 
 
 Perron factorization gives $\Delta_q\to0$ at fixed $L$. Subtracting consecutive $\Delta_q$ gives $e_q^0+e_q^++2u_q$. This proves (2). Each fixed-thickness quantity has a limit as $L\to\infty$ by the surface estimate, and $p_L\to p$. Therefore (1) and the finite bound in (2) hold with infinite transverse area. The tail equality there also holds when the limiting $\Delta_q$ tends to zero, by telescoping after taking that limit. We use the same notation in the area limit.
 
+[CapRate.md](CapRate.md) improves the exponent-free estimate below, retaining the full planar sum. [FreeGap.md](FreeGap.md) derives the required free-slab correlation bound from the bulk hypotheses and extends the estimates to positive fields. [Surface.md](Surface.md) treats field derivatives and cancellation of surface errors.
+
 ## 2. Reducing the interaction between the caps to a patch of one plane
 
 From here on take $K=K_c$, zero bulk field, $g(r)=\langle\sigma_0\sigma_{re_3}\rangle$, and let $\pi(R)$ be the mean at the center of the cube with a plus shell at max-norm radius $R$. Write $v=\pi(\lfloor q/4\rfloor)$. For any integer $1\le j\le q/8$ with $g(j)\ge 10v^2$, we obtain, after the area limit,

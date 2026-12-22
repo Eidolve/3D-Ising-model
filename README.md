@@ -14,13 +14,22 @@ The physical free energy per site is $-k_BT p$. The right field derivative at ze
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
 
+## When does a slab reproduce the bulk field response?
+
+At $K_c$ let $R=[h\,m(h)]^{-1/3}$ for $h>0$, and let $\bar m_q$ be the magnetization per spin averaged over a free slab of thickness $q$. Under the [bulk two-point and plus-shell estimates](theory/FreeGap.md), we obtain
+$$
+ 1-\bar m_q(h)/m(h)\asymp \min(1,R/q).
+$$
+The [same relative error](theory/Surface.md) holds for the free slab's pressure change from zero field. For the difference of two thicknesses the relative magnetic error is at most $C(R/q)^3[1+\log(q/R)]$ when $q\ge R$. The proof uses the complex field dependence to control a derivative. [Actual cuboids](pressure/field_boxes.csv) show both the cancellation and its limits.
+
+* [From bulk pairs to films](theory/FreeGap.md). Under those hypotheses the lateral inverse correlation length is of order $1/q$. For both matching caps the magnitude of the discrete critical Casimir force is of order $q^{-3}$ throughout $0\le h\le A/(q^3\sqrt{g(q)})$ for any fixed $A$, where $g$ is the critical axial pair. [The input estimates](theory/CapRate.md) separate the roles of recent preprints. A weaker $O(q^{-7/3})$ pressure bound needs fewer inputs.
+* [From field coefficients to length](theory/Dilation.md). A strict inequality at one fixed ratio of orders, uniform at large order, is equivalent to a spatial bubble bound and to a [length estimate for two replicas](theory/Overlap.md). All 325 finite slopes from the order-25 table satisfy the analogous inequality even at a provably subcritical coupling. The distinction between finite and uniform estimates matters.
+
 ## Pinning down the critical coupling
 
-[Three spins and a full plaquette](theory/ResponseBound.md) bound the derivative of $-1/\chi$ on even tori. Conditioning on disagreement at the four corners in two replicas gives a signed constraint on the four-spin interaction and cancels two unknown responses. With $g$ the nearest-neighbour correlation, the bound is
-$$
- (309560.670002439+1785838g)\frac{d(-1/\chi)}{dK}\le 6\cdot442000
-$$
-for $K\ge a=\tfrac12\log(1703471429734/2^{40})$ and side at least ten. **Conditional** on the susceptibility bound at $a$ in [Hübner, Eq. (4)](https://hexagonmath.org/pdf/2612.04854v1), this gives $K_c>0.2189014170737720$. The change is about $1.11\times10^{-8}$ over that manuscript's lower endpoint. The external susceptibility calculation was only partially rerun. The new local inequality and integer calculation are independent of that external numerical input.
+At $a=\tfrac12\log(1703471429734/2^{40})$, the [punctured lattice calculation](theory/Shell.md) replaces the even part of [Hübner's argument](https://hexagonmath.org/pdf/2612.04854v1) and gives $\chi(a)\le282100+1785838g(a)$ conditional on his odd calculation and arithmetic model. Here $g(a)$ denotes a nearest-neighbour correlation at coupling $a$. The [plaquette calculation](theory/ResponseBound.md) gives $(282100+1785838g)\,d(-1/\chi)/dK\le6\cdot428000$ on even tori of side at least ten for $K\ge a$. Together these give **$K_c>0.2189014294079652$ under that input**. The full upstream lower program reproduced $0.2189014059427234$ before the substitution. The gain is about $2.35\times10^{-8}$.
+
+A different [two-sided bound from the high-field coefficients](theory/Envelope.md) gives width $O(n^{-2/5})$ from $2n-1$ moments using a recent finite-graph inequality. The explicit threshold is far too large at order 25. [Separated scales](theory/Intrinsic.md) remove the need for a supplied $K_c$ when reading critical response laws. The [two-level window](theory/Window.md) gives a faster conditional scaling prediction under stronger assumptions.
 
 [Why the earlier threshold drifts](theory/Susceptibility.md). At $1/3<s<1$, every solution of $R_n(K_n)=n^{-s}$ eventually has $\chi(K_n)\sim n^{1-s}$. Even substituting the true bulk susceptibility into the original target $\chi=\sqrt{24}$ [moves the answer upward by at most 0.000541](series/Gap.md). The [weighted moment ratio](theory/Weighted.md) instead characterizes regular variation of the magnetization at fixed coupling. [Consecutive moments](theory/Crossing.md) and [thermal continuation](series/Thermal.md) give numerical estimates with no proved extrapolation error.
 
