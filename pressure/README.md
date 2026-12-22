@@ -28,3 +28,7 @@ g++ -std=c++17 -O3 -march=native boxes.cpp -o boxes
 The default sweep uses four couplings and both boundary conditions. A single decimal coupling can be passed as the first argument. Its small-box values are estimates and are omitted from the bounds in pressure.csv.
 
 The [mixed-cap construction](../theory/SlabBounds.md) bounds both sides from cuboids using integer partition sums and rational bounds on logarithms. Run `python caps.py > caps.csv` for the [small-box results](caps.csv). Its optional arguments are the decimal coupling, maximum transverse side and maximum height. At the reported sizes the prior transverse calculation is tighter.
+
+## Bulk magnetization from monotone couplings
+
+[Reversal.md](../theory/Reversal.md) derives statistical intervals for seven fixed fields and gives the commands to reproduce [field_bounds.csv](field_bounds.csv), [field_sizes.csv](field_sizes.csv), and [field_probe.csv](field_probe.csv). The long runs are in [coupled.csv](coupled.csv). These intervals and the deterministic moment inequalities in pressure.csv have different interpretations.

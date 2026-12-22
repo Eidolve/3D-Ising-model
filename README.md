@@ -14,13 +14,34 @@ The physical free energy per site is $-k_BT p$. The right field derivative at ze
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
 
+## How much of a layer survives propagation?
+
+For a square periodic section of side $q$, let $T$ be the symmetric transfer, $v$ its positive unit Perron vector, $A=T/\lambda_1$, and $S_j=\operatorname{tr} A^j$. Two entire layers at distance $s$ in the infinite cylinder have joint law $J_s(x,y)=v_x A^s(x,y)v_y$.
+
+The [earlier calculation](theory/extensions/Periodic.md) treated the zero-field spectrum and Euclidean rank. [A multiscale positive-field argument](theory/Odds.md) now derives the required conditional probability ratios from the pair and plus-shell bounds alone. [Spectrum.md](theory/Spectrum.md) extends the result to a bounded critical field window. With $1\le s\le q$ and relative tolerance $\epsilon\le1/2$ on **every entry**, the least ordinary rank and least nonnegative rank both satisfy
+$$
+ \log(1+r)\asymp
+ \min\left\{q^2,\ (q/s)^2+[(q/s)\log(1/\epsilon)]^{2/3}\right\}.
+$$
+[Positive quadrature](theory/Relative.md) preserves low-mode moments while using the full physical kernels in the factors. [Periodic sampling](theory/Quadrature.md) and [conditional evaluation](theory/KernelEvaluation.md) give a construction without transfer eigenvectors. The complexity estimate depends on spatial constants. [Cosine rotation](theory/Positive.md) gives an exact positive factorization of every optimal Euclidean truncation at sufficiently long distance.
+
+**The answer changes for jointly encoded copies at long distance.** Write $\rho=(\lambda_2/\lambda_1)^s$. When $\rho\to0$ and $k(S_{2s}-1)\to w\in(0,\infty)$, the optimal total variation error of any fixed rank for $J_s^{\otimes k}$ tends to $2\Phi_{\rm N}(\sqrt w/2)-1$. To beat this by a fixed margin at fixed positive tolerance, the ordinary rank is polynomial in $k$ and nonnegative rank is $\exp(\Theta(\sqrt k))$. Both outputs must be probability tables. See [the transition and proof](theory/Common.md) and [the shorter-distance regime](theory/Channel.md). A fixed finite reversible transfer already exhibits the transition. The lattice bounds make it uniform as the section grows.
+
+[Width five](layers/Power5.md) exposes the difference between Euclidean and trace errors. Keeping two modes of the fifth power costs under 1% in relative Frobenius norm under the stated statistical model yet loses about 1.82% of the trace. At width four [370 weighted configurations](theory/PeriodicSample.md) achieve 0.215% maximum relative error over all $2^{32}$ endpoint pairs, after orbit preprocessing and normalization. [Convolution of the exact finite-cylinder likelihood](layers/README.md) measures the crossover from independence. The numerical coupling is fixed at $0.221654626$.
+
+## Which bulk mass do finite boxes measure?
+
+For fixed $K,h>0$, the [periodic pressure error](theory/PeriodicMass.md) and [three film errors](theory/FilmMass.md) have the same logarithmic decay rate as the connected axial spin pair. The fixed-field argument needs no recent critical preprints. The joint weak-field limit uses additional magnetic inputs. [Screening](theory/Screening.md) and [the mixed force](theory/Mixed.md) address the crossover. Under stronger scaling hypotheses we obtain limiting forces for [aligned](theory/Aligned.md) and [opposite walls](theory/Opposite.md), [profiles on spheres and planes](theory/Boundary.md), and [bounds linking the amplitudes](theory/Profiles.md).
+
+For [Goel's Question 9.3](https://hexagonmath.org/pdf/2612.03270v2#page=18), assuming the stated scaling and mixing inputs, [both pointwise signs occur](theory/Signs.md) for every connected order from four onwards at fixed positive field. [Amplitude inequalities](theory/Ratios.md) and [converging mass brackets](theory/Mass.md) address the two ratios. The latter require continuum observables including a supremum over local field strength. No numerical evaluation of those ratios is inferred.
+
 ## When does a slab reproduce the bulk field response?
 
 At $K_c$ let $R=[h\,m(h)]^{-1/3}$ for $h>0$, and let $\bar m_q$ be the magnetization per spin averaged over a free slab of thickness $q$. Under the [bulk two-point and plus-shell estimates](theory/FreeGap.md), we obtain
 $$
  1-\bar m_q(h)/m(h)\asymp \min(1,R/q).
 $$
-The [same relative error](theory/Surface.md) holds for the free slab's pressure change from zero field. For the difference of two thicknesses the relative magnetic error is at most $C(R/q)^3[1+\log(q/R)]$ when $q\ge R$. The proof uses the complex field dependence to control a derivative. [Actual cuboids](pressure/field_boxes.csv) show both the cancellation and its limits.
+The [same relative error](theory/Surface.md) holds for the free slab's pressure change from zero field. For the difference of two thicknesses the relative magnetic error is at most $C(R/q)^3[1+\log(q/R)]$ when $q\ge R$. The proof uses the complex field dependence to control a derivative. [Actual cuboids](pressure/field_boxes.csv) show both the cancellation and its limits. [Independent monotone chains](theory/Reversal.md) locate a locally unique reversal of the free mixed magnetic error in $0.0286<h<0.0291$ under the stated statistical and arithmetic model.
 
 * [From bulk pairs to films](theory/FreeGap.md). Under those hypotheses the lateral inverse correlation length is of order $1/q$. For both matching caps the magnitude of the discrete critical Casimir force is of order $q^{-3}$ throughout $0\le h\le A/(q^3\sqrt{g(q)})$ for any fixed $A$, where $g$ is the critical axial pair. [The input estimates](theory/CapRate.md) separate the roles of recent preprints. A weaker $O(q^{-7/3})$ pressure bound needs fewer inputs.
 * [From field coefficients to length](theory/Dilation.md). A strict inequality at one fixed ratio of orders, uniform at large order, is equivalent to a spatial bubble bound and to a [length estimate for two replicas](theory/Overlap.md). All 325 finite slopes from the order-25 table satisfy the analogous inequality even at a provably subcritical coupling. The distinction between finite and uniform estimates matters.

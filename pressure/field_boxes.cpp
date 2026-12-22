@@ -7,6 +7,7 @@
 #include <iostream>
 #include <map>
 #include <tuple>
+#include <string>
 #include <vector>
 
 struct Layer { double w, m; }; // Boltzmann sum and field derivative
@@ -66,11 +67,14 @@ static double total(int a,int b,int c,double K,double h,bool plus) {
     return dz/z;
 }
 
-int main(){
+int main(int argc,char** argv){
     using Clock=std::chrono::steady_clock;
     const double K=0.221654626;
     std::cout<<"K,h,cap,a,b,plain,mixed,cube_seconds,four_seconds\n"<<std::setprecision(15);
-    for(double h:{.01,.05,.1,.2,.5,1.}) for(bool plus:{false,true}){
+    std::vector<double> fields;
+    for(int i=1;i<argc;++i) fields.push_back(std::stod(argv[i]));
+    if(fields.empty()) fields={.01,.05,.1,.2,.5,1.};
+    for(double h:fields) for(bool plus:{false,true}){
         using Key=std::tuple<int,int,int>;
         std::map<Key,double> value,seconds;
         for(auto [a,b]:{std::pair{1,2},{2,4},{3,5},{4,5}}){

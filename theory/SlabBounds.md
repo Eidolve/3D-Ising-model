@@ -32,6 +32,8 @@ Perron factorization gives $\Delta_q\to0$ at fixed $L$. Subtracting consecutive 
 
 [CapRate.md](CapRate.md) improves the exponent-free estimate below, retaining the full planar sum. [FreeGap.md](FreeGap.md) derives the required free-slab correlation bound from the bulk hypotheses and extends the estimates to positive fields. [Surface.md](Surface.md) treats field derivatives and cancellation of surface errors.
 
+[Mixed.md](Mixed.md) now proves the order of the mixed increment itself down to zero field. [FilmMass.md](FilmMass.md) gives a common logarithmic decay rate for all three errors at fixed positive field. [Aligned.md](Aligned.md) and [Opposite.md](Opposite.md) address the limiting critical forces with specified wall signs.
+
 ## 2. Reducing the interaction between the caps to a patch of one plane
 
 From here on take $K=K_c$, zero bulk field, $g(r)=\langle\sigma_0\sigma_{re_3}\rangle$, and let $\pi(R)$ be the mean at the center of the cube with a plus shell at max-norm radius $R$. Write $v=\pi(\lfloor q/4\rfloor)$. For any integer $1\le j\le q/8$ with $g(j)\ge 10v^2$, we obtain, after the area limit,

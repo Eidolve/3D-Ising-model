@@ -6,6 +6,8 @@ For the nearest-neighbour ferromagnet, one ratio of slab partition functions bou
 
 The finite inequalities in Sections 1 and 2 use classical ferromagnetic inequalities, including the boundary-influence theorem of Ding, Song and Sun. The asymptotic results use estimates from a recent preprint by Huang as explicit assumptions. They are conditional on those estimates. A comparison up to constants does not determine a limiting amplitude.
 
+[Spectrum.md](../Spectrum.md) derives the necessary conditional odds from the pair and shell estimates and extends the spectral laws to nonzero fields in a bounded critical window. [PeriodicMass.md](../PeriodicMass.md) treats the massive tail. [The finite computation](../../layers/Power5.md) extends the table to width five with an estimated spectral remainder.
+
 ## 1. Bounding a trace by two face assignments
 
 Let $K\ge0$ be the common bond coupling, $h\in\mathbb R$ the site field, and $S$ a rectangular periodic cross-section. All finite side lengths of tori are at least three. For a spin row $s\in\{-1,1\}^S$ set
