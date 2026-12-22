@@ -36,6 +36,8 @@ $D_\epsilon$ is ordinary matrix rank. The numerical value of $\theta$ is not fix
 
 **Finite measurements.** At $K=0.221654626$, [lateral doubling](layers/Winding/README.md) reconstructs $B=(1.19\pm0.28)\times10^{-30}$ at $(q,s)=(128,8)$. [Signed joining](layers/Twist/README.md) gives $A=(5.75\pm0.63)\times10^{-10}$ at $(128,16)$. Errors here are sampling standard errors. [Two purities at the same width](layers/RankNote.md) give exact rank inequalities but leave exponentially different ranks possible for general spectra. This separates the information in two measurements from the additional information in the scaling law.
 
+**A different limit on long cylinders.** For fixed connected transverse geometry $2\log(B/A)/(1-A)^2\to1$ as $s\to\infty$. If all transverse couplings vanish first the limit is $1/q^2$. At couplings $u/s$ the [exact crossover](theory/Loops.md) is the probability of a simultaneous meeting of two independent closed walks on the section. The proof uses the strict [even-sector inequality](theory/Orientation.md) for fixed couplings and a two-particle calculation for the crossover.
+
 ## At equal correlation strength, field changes the cost of a positive mixture
 
 [The optimal error at a prescribed positive rank](theory/Budget.md) reduces the many-copy problem to a weighted Euclidean projection on single-copy kernels, with the sum of two relative entropies as cost. At a fixed cross-section take $\sqrt{k}(\lambda_2/\lambda_1)^s\to1$ and $\log r/\sqrt{k}\to c$. Here $r$ counts products of probability laws, each of which may couple all $k$ copies within either side. The coupling is fixed at $K=0.221654626$.

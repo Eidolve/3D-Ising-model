@@ -82,7 +82,7 @@ $$
  \boxed{\displaystyle p_s^{\rm A}\le 2p_{2s}^{\rm P}-p_s^{\rm P}-\kappa_s/s
              \le p-\kappa_s/s <p\le p_s^{\rm P}.} \tag{5}
 $$
-The final inequality follows by keeping the Perron term. No critical estimates are used. The explicit gap $\kappa_s/s$ is sharp if the transverse couplings vanish. For a fixed finite coupling it is exponentially small at large $s$.
+The final inequality follows by keeping the Perron term. No critical estimates are used. The first inequality of (5), including its correction $\kappa_s/s$, becomes equality if the transverse couplings vanish. The weaker bound relative to $p$ alone can have slack. For a fixed finite coupling it is exponentially small at large $s$.
 
 The sign in (5) concerns the excess **free energy** per area, $s(p-p_s^{\rm A})$ in thermal units. A sign for its discrete derivative in thickness would require another argument. If $s^3(p_s^{\rm P}-p)\to\theta>0$, (5) alone already gives $\liminf s^3(p-p_s^{\rm A})\ge3\theta/4$, even without existence of a twisted limit. In [FilmSpectrum.md](FilmSpectrum.md) this lower bound is also the coefficient of $\log D_\epsilon$ per rescaled area. The explicit finite-thickness correction does not survive that rescaling.
 
@@ -102,3 +102,18 @@ $$
  M(s)\ge L(s)-L(2s)+\kappa_s .
 $$
 Indeed $L(s)$ is the limit of $q^{-2}\log S_s$ and the two-sided trace bounds give the first estimate for $L$. It is decreasing and convex by the positive spectrum, with linear interpolation on integer intervals. Choose a fixed integer $k>2$ so large that $L(ks)\le L(s)/2$ uniformly in $s$. Then $L(s)-L(2s)\ge [L(s)-L(ks)]/(k-1)$ by convexity. This proves the lower bound for $M$ from (5). For the upper bound, the log ratio $-\log A(q,s)$ is at most $C(q/s)^2$ by the two-sided endpoint density bound of Spectrum.md, evaluated at opposite and equal endpoints. Divide by $q^2$ and let $q$ increase. In particular no spin-field convergence, limiting amplitude or assumed exponent is used in this order estimate.
+
+## The opposite aspect limit at fixed section
+
+Fix a finite connected transverse ferromagnet with positive axial bonds and zero field. Put $\rho=(\lambda_2/\lambda_1)^s$. For the two ratios at length $s$ we have
+$$
+ \boxed{\log(B/A)=2\rho^2+o(\rho^2),\qquad
+ \frac{2\log(B/A)}{(1-A)^2}\longrightarrow1.} \tag{6}
+$$
+Write $e_s$ for the normalized trace of even nonvacuum states and $o_s$ for that of all odd states. The [strict even-sector bound](Orientation.md) gives $e_s=o(\rho^2)$, and [first-mode simplicity](../layers/Phi.md) gives $o_s=\rho+o(\rho)$. The exact identity is
+$$
+ \frac BA=\frac{1+e_{2s}+o_{2s}}{(1+e_s)^2-o_s^2}.
+$$
+Its numerator is $1+\rho^2+o(\rho^2)$, its denominator $1-\rho^2+o(\rho^2)$, and $1-A=2o_s/(1+e_s+o_s)$. This proves (6). In particular the two leading changes of order $\rho$ cancel. The limit does not allow replacing the joint film asymptotic by a single excitation.
+
+A disconnected section of $n$ independent identical chains has the same leading gap as one chain. In that case $\log(B/A)\sim 2n\rho^2$ and the second ratio in (6) tends to $1/n$, so the connectivity condition matters. [Two closed walks](Loops.md) compute the crossover between them under weak transverse coupling. [Direct mode sums](../layers/Twist/long.py) compare these cases at fixed $3\times3$ width. For finite-aspect effects in the opposite order of limits see [the measured doubling shifts](../layers/Twist/README.md).
