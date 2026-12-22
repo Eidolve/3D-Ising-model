@@ -7,9 +7,8 @@ from sympy.polys.domains import ZZ
 from functools import lru_cache
 
 R,g,d,e=ring("g,d,e",ZZ)
-H=309561
 B=1785838
-C=442000
+
 def row(A,T):
     typ=(0,1,1,2,1,3,2,4,1,2,3,4,2,4,4,5)
     u=[R.one,R.zero,g,d,R.zero,e]
@@ -24,7 +23,7 @@ def row(A,T):
     D,b=terms(0)
     return [D*x-N*y for x,y in zip(n,b)]
 
-def conditions():
+def conditions(H,C):
     # Restrict to 1/4 <= g <= 2/5, 4/25 <= d <= 1/3, 1/16 <= e <= 1.
     reject=[5*(g-d)-(1-g)**2,d*(1+d)-2*g*g,e-g*g,
             (1-e)**4-((1+2*d+e)**2-16*g*g)*(1-2*d+e)**2]
@@ -80,12 +79,17 @@ def cover(reject,prove,width=(180,208,1125),depth=0):
     return sum(cover([split(A,i,s) for A in reject],
                      [None if A is None else split(A,i,s) for A in prove],w,depth+1) for s in (0,1))
 
-if __name__=='__main__':
-    sets=conditions()
+def bound(H,C):
+    sets=conditions(H,C)
+    print('Intercept and target:',H,C)
     data=[[coefficients(p) for p in ps] for ps in sets]
     print('Terminal boxes:',cover(*data))
     P,U=1703471429734,2**40
     x=Fraction(P-U,P+U)
     base=sum(x**j/j for j in range(1,32,2))
     lower=base+Fraction(1,6*C)
-    print('Decimal floor given Section 3 input:', '0.%016d'%(lower*10**16//1))
+    print('Decimal floor given corresponding susceptibility input:', '0.%016d'%(lower*10**16//1))
+
+if __name__=='__main__':
+    bound(309561,442000)  # ResponseBound.md
+    bound(282100,428000)  # Shell.md

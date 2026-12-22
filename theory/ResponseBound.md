@@ -112,6 +112,8 @@ The joint probability is at least $(1-g)^2/4$ by the second Griffiths inequality
 
 ## 3. Conditional numerical application
 
+[Shell.md](Shell.md) replaces the even part of the input below. It gives $H=282100$ with the same slope and a target constant $428000$ for Section 4, conditional on the upstream odd argument. Both parameter pairs are computed in `square_bound.py`. The original comparison is retained here to isolate the gains.
+
 The **only external numerical hypothesis** in this application is the following zero-field infinite-volume inequality from [1, Section 3.1, equation (4), pp. 6–7], at the exact coupling specified in its Section 2.3:
 $$
  a=\frac12\log\frac{1703471429734}{2^{40}},\qquad
