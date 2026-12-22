@@ -1,5 +1,7 @@
 # Layer and slab experiments
 
+[Periodic winding](Winding/README.md) and [antiperiodic joining](Twist/README.md) measure partition ratios without diagonalizing the full transfer. [Rank bounds](RankNote.md) show how much those measurements constrain a finite matrix approximation. The [signed graph calculation](seam.py) directly sums spin weights for [the double-cover inequality](../theory/Seam.md).
+
 The original finite-width calculations use double precision. The [slow eigenfunction](Phi.md) and [entropy calculation](../theory/Budget.md) additionally use integer enclosures. The input $K=0.221654626$ is held fixed at $h=0$. Run from this directory. The programs use the transfer implementation in the adjacent pressure directory.
 
 ```sh

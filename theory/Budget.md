@@ -164,3 +164,5 @@ Every other eigenvalue is below $b-101$. Thus the two proposed eigenpairs identi
 All later operations round outwards on a grid of mesh $10^{-16}$. For the log on $[1,2]$ the first 17 odd terms of twice the inverse hyperbolic tangent at $(x-1)/(x+1)$ have remainder bounded by $18/(8\cdot35\cdot3^{35})$. Integer powers of two reduce all other arguments to this interval. For the exponential divide by 16, use degree 20 with remainder at most $3/21!$, and square four times. Both remainders fit in a single grid unit before the subsequent operations.
 
 The limiting value in (6) is a property of a finite cylinder at the specified coupling and field. Equation (1) is more general, but does not evaluate its projection for a growing section from the gap alone. In particular no extrapolation of the finite-width coefficients to the three-dimensional critical bulk is implicit.
+
+[LimitCost.md](LimitCost.md) passes the cost to a critical scaling cylinder with $q\to\infty$ under additional spin-field and spectral hypotheses. [Fourth.md](Fourth.md) obtains a strict fourth-moment deficit without assuming spin-field convergence.

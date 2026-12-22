@@ -14,6 +14,28 @@ The physical free energy per site is $-k_BT p$. The right field derivative at ze
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
 
+## A reversed sheet, the periodic film and the cost of transfer
+
+At zero field put $A=Z_{\rm A}(q,q,s)/Z_{\rm P}(q,q,s)$ for the antiperiodic to periodic ratio in the short direction and $B=Z_{\rm P}(q,q,2s)/Z_{\rm P}(q,q,s)^2$. We use $A,B$ locally in this section.
+
+**Finite graphs.** A [comparison of signed bonds with a double cover](theory/Seam.md) gives $A\le B$ by counting the allowed sheet assignments for each current. Edge-disjoint frustrated cycles strengthen the inequality. For all $K>0$ and $s\ge3$, the infinite-area pressures obey
+$$
+ s(p-p_s^{\rm A})\ \ge\
+ s(p_s^{\rm P}-p)-2s(p_{2s}^{\rm P}-p)
+ +\log\frac{1+\tanh^{2s}K}{1-\tanh^{2s}K}>0 .
+$$
+This fixes the sign of the antiperiodic excess free energy at each thickness. The proof uses no critical inputs. The straight-cycle term is sharp for decoupled columns. The [direct spin sum](layers/seam.py) also gives an example where multiplying the penalties of overlapping cycles fails.
+
+**Critical scaling, conditional argument.** [Local measurements on the torus](theory/Torus.md) and [observability of bounded-energy modes](theory/Modes.md) use the full-space convergence and screening results stated in [Huang's recent Hexagon preprint](https://hexagonmath.org/pdf/2612.02399v2) as hypotheses. They lead to [limits for periodic log partition sums and every fixed transfer level](theory/Shape.md). In the joint limit $s\to\infty$, $q/s\to\infty$ at $K_c$, define $\theta=\lim s^3(p_s^{\rm P}-p)>0$. The [film and spectrum calculation](theory/FilmSpectrum.md) gives, for fixed relative Frobenius error $0<\epsilon<1$,
+$$
+ \log D_\epsilon(T^s)\sim-\tfrac37\log B\sim
+ \tfrac34\theta(q/s)^2,\qquad
+ \lim s^3(p-p_s^{\rm A})\ge\tfrac34\theta .
+$$
+$D_\epsilon$ is ordinary matrix rank. The numerical value of $\theta$ is not fixed by this argument.
+
+**Finite measurements.** At $K=0.221654626$, [lateral doubling](layers/Winding/README.md) reconstructs $B=(1.19\pm0.28)\times10^{-30}$ at $(q,s)=(128,8)$. [Signed joining](layers/Twist/README.md) gives $A=(5.75\pm0.63)\times10^{-10}$ at $(128,16)$. Errors here are sampling standard errors. [Two purities at the same width](layers/RankNote.md) give exact rank inequalities but leave exponentially different ranks possible for general spectra. This separates the information in two measurements from the additional information in the scaling law.
+
 ## At equal correlation strength, field changes the cost of a positive mixture
 
 [The optimal error at a prescribed positive rank](theory/Budget.md) reduces the many-copy problem to a weighted Euclidean projection on single-copy kernels, with the sum of two relative entropies as cost. At a fixed cross-section take $\sqrt{k}(\lambda_2/\lambda_1)^s\to1$ and $\log r/\sqrt{k}\to c$. Here $r$ counts products of probability laws, each of which may couple all $k$ copies within either side. The coupling is fixed at $K=0.221654626$.
@@ -23,7 +45,7 @@ These are **AI-assisted research drafts and reproducible computations**. The arg
 | Sides 3, 4 and 5 | 0 | 1 | 0.158519… |
 | Side 3 | 0.1 | Between 0.58021637 and 0.58021642 | 0 |
 
-[Slow-mode enclosures](layers/Phi.md) yield the whole zero-field curve $2\Phi_{\rm N}((1-c)_+/2)-1$ at these widths. At positive field the upper construction uses rare, strongly biased conditional laws. [Integer interval calculations](layers/entropy.py) establish an accompanying dual bound over all real tilt parameters. The fixed-width coefficients do not require bulk scaling assumptions. Their infinite-section limits are unknown.
+[Slow-mode enclosures](layers/Phi.md) yield the whole zero-field curve $2\Phi_{\rm N}((1-c)_+/2)-1$ at these widths. At positive field the upper construction uses rare, strongly biased conditional laws. [Integer interval calculations](layers/entropy.py) establish an accompanying dual bound over all real tilt parameters. The fixed-width coefficients do not require bulk scaling assumptions. At the exact critical coupling with field scaled to width, [first-mode isolation](theory/Simple.md) and [transport of the cost](theory/LimitCost.md) give a conditional limiting coefficient. Its value remains open. A [strict fourth-moment deficit](theory/Fourth.md) controls small tilts at zero field.
 
 [Which information survives?](theory/Orientation.md) At zero field, retaining each layer up to a translation preserves the full limiting curve at fixed width. Forgetting the overall sign on just one side in each copy removes the signal. For shared random flips, the mean squared overlap of two independent sign patterns determines whether any signal remains.
 
