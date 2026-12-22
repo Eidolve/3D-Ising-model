@@ -2,6 +2,8 @@
 
 This note concerns the singularity **at the moving edge**, at any fixed disordered coupling. It can be read independently of the one-arm estimate and of recent scaling-limit claims. We use the elementary complex block argument of [LeeYang, Section 2](LeeYang.md), Lee–Yang, and the monotonicity of signed spin cumulants. All field variables are dimensionless.
 
+The [square-root comparison](RootFlow.md) strengthens the spatial bounds in Section 7. With $s=\alpha-y\downarrow0$, it gives $\xi_2(iy)\gtrsim_K s^{-3/14}\log^{-1/7}(1/s)$ and $\xi_{\exp}(iy)\gtrsim_K s^{-1/4}$, with no density assumption.
+
 ## Statement
 
 Let $0\le K<K_c$ on the simple cubic lattice. Write $p(h)$ for infinite-volume log partition function per site, $\alpha>0$ for its Taylor radius at zero, $\alpha_n$ for the first positive imaginary field zero in a free cube of side $n$, and $L=\max(1,\lceil \xi(K)\rceil)$ with $\xi(0)=0$. For each fixed $K$, without any critical scaling input, the argument below gives

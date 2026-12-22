@@ -14,6 +14,20 @@ The physical free energy per site is $-k_BT p$. The right field derivative at ze
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
 
+## The bulk zero-free region and a field on one line
+
+On any finite ferromagnetic Ising graph with zero-field pair matrix $G$, set $F_{ij}=\sqrt{G_{ij}}$ entry by entry. For complex site fields $z$ put $D=\operatorname{diag}(|z_i|)$. The [imaginary-field calculation](theory/RootFlow.md) gives
+$$
+ \rho(D^{1/2}F D^{1/2})<1\ \Longrightarrow\ Z(z)\ne0,\qquad
+ \alpha\ge\left(\sum_x\sqrt{G(x)}\right)^{-1}\gtrsim(\chi L^3)^{-1/2}.
+$$
+The second result concerns the uniform field on the disordered cubic lattice, with $L=\max(1,\lceil\xi\rceil)$ from the zero-field exponential length. It removes the logarithm from our lower bound without a critical arm hypothesis. The one-site shift gives a quadratic nonnegative for every real shift parameter, which bounds its linear coefficient, the three-point response.
+
+[The critical line calculation](theory/Line.md) keeps every three-dimensional bond and puts the field on $n$ consecutive sites. Assuming the stated two-point powers and bounded interaction of separated positive fields, the first zero satisfies $a_{1,n}\asymp1/(n\sqrt{g(n)})$, with $g(n)=G(ne_1)$. The susceptibility per unit length is finite. The line sum, standardized by its variance, tends to a Gaussian. Its fourth and higher even cumulants retain a different scale. Under additional bulk correlation limits, removing the quadratic term gives an entire function whose zeros and large-field asymptotics determine the singular line pressure. The proof controls collisions on the line by splitting a closest pair at every step of the cumulant expansion.
+
+[Periodic cubes of sides 8 through 96](layers/Line.md) give a finite-geometry comparison. For a winding line from side 16 to 96 the first angle times the line standard deviation increases by $20.12\pm1.24$ percent. Replacing the variance by the covariance of the two halves gives $4.30\pm0.22$ percent. The remaining drift and the effect of opening the line are measured separately.
+
+
 ## Singular behaviour at the Lee–Yang edge
 
 Let $\alpha$ be the Taylor radius of the bulk pressure in $h$ at zero, and $\alpha_n$ the first positive imaginary field zero in a free cube of side $n$. Fix $0<K<K_c$, write $h=iy$, and let $\Delta=1-(y/\alpha)^2\downarrow0$. The [edge response argument](theory/EdgeResponse.md) gives

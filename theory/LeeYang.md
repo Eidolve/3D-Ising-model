@@ -20,7 +20,7 @@ $$
  \tag{1}
 $$
 
-Even with no arm estimate, $\alpha\ge c[\chi L^3\log^3(2L)]^{-1/2}$. There is a multivariate version with arbitrary real background fields.
+Without an arm estimate the [square-root comparison](RootFlow.md) now gives $\alpha\ge1/\sum_x\sqrt{G(x)}\ge c(\chi L^3)^{-1/2}$ and the upper half of (3). Section 2 retains the logarithmic estimate for increments about arbitrary real background fields.
 
 For the sharp two-sided conclusions use the single additional estimate
 
@@ -239,9 +239,9 @@ $$
  p(h)-p(0)=\frac{\chi}{2}\int\frac{\log(1+h^2X)}{X}\,d\rho(X)
 $$
 
-for real $h$, with value $h^2$ in the integrand at $X=0$. Real pressure determines the Taylor coefficients near zero and hence every moment, so the compactly supported limit is unique. The moment root limit in (12) gives $\alpha^{-2}=\sup\operatorname{supp}\rho$, and Pringsheim applied to the series in $-h^2$ gives singularities at $\pm i\alpha$. This also explains why control of finitely many derivatives alone would not supply the lower bound on $\alpha$. For convergence of individual first zeros under free exhaustion see [Jiang and Newman](https://arxiv.org/pdf/2210.03602). Under (A) both estimates in (13) pass to the limit. Even without (A), the strip gives the upper half of (3) with $\ell^3$ replaced by $\ell^3\log^3(2\ell)$.
+for real $h$, with value $h^2$ in the integrand at $X=0$. Real pressure determines the Taylor coefficients near zero and hence every moment, so the compactly supported limit is unique. The moment root limit in (12) gives $\alpha^{-2}=\sup\operatorname{supp}\rho$, and Pringsheim applied to the series in $-h^2$ gives singularities at $\pm i\alpha$. This also explains why control of finitely many derivatives alone would not supply the lower bound on $\alpha$. For convergence of individual first zeros under free exhaustion see [Jiang and Newman](https://arxiv.org/pdf/2210.03602). Under (A) both estimates in (13) pass to the limit. Even without (A), [RootFlow, Section 3](RootFlow.md) gives the upper half of (3) using $S_0^2\lesssim\chi L^3$ for $n>L$ and the elementary variance bound for $n\le L$.
 
-**Fourth-order upper bound without (A).** There is no logarithmic loss at order four. For four sites, $0\le -U_4\le 2 G_{ij}G_{kl}$ for any pairing, by the current switching identity $-U_4=2G_{ij}G_{kl}\Pr^{ij,kl}(\text{all four marks connected})$, including repeated sites. See [the current identities in Section 3](Bubble.md). Bound free pairs by bulk pairs. Fix the first site. If the diameter is at most $\ell$, sum a single pairing using $\chi(\ell)$ for each pair and $O(\ell^3)$ choices of the second pair's anchor. For larger diameter $d$ in max norm, necessarily $\ell=L$ unless there are no such quadruples. Pair the two endpoints of a diameter. The remaining sum at this $d$ costs at most $C d^2 g(d)d^3\chi$, whether or not the fixed site is in the diameter pair. The exponential tail of Section 1 sums this to $C L^6 g(L)\chi$. Altogether $-p_n^{(4)}(0)\le C\chi_n^2\ell^3$. This argument also justifies summing fourth cumulants directly in the disordered bulk.
+**Direct spatial proof at fourth order.** This also gives absolute summability without using complex fields. For four sites, $0\le -U_4\le 2 G_{ij}G_{kl}$ for any pairing, by the current switching identity $-U_4=2G_{ij}G_{kl}\Pr^{ij,kl}(\text{all four marks connected})$, including repeated sites. See [the current identities in Section 3](Bubble.md). Bound free pairs by bulk pairs. Fix the first site. If the diameter is at most $\ell$, sum a single pairing using $\chi(\ell)$ for each pair and $O(\ell^3)$ choices of the second pair's anchor. For larger diameter $d$ in max norm, necessarily $\ell=L$ unless there are no such quadruples. Pair the two endpoints of a diameter. The remaining sum at this $d$ costs at most $C d^2 g(d)d^3\chi$, whether or not the fixed site is in the diameter pair. The exponential tail of Section 1 sums this to $C L^6 g(L)\chi$. Altogether $-p_n^{(4)}(0)\le C\chi_n^2\ell^3$. This argument also justifies summing fourth cumulants directly in the disordered bulk.
 
 ## 6. Real fields at and across the crossover
 
