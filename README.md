@@ -2,7 +2,7 @@
 
 [中文研究导读](README.zh-CN.md) · [Pressure intervals](pressure/pressure.csv) · [Exact coefficients](series/order25.csv) · [Boundary experiments](layers/README.md)
 
-How does the geometry used to represent a layer change the accuracy of its predicted free energy? We study the simple cubic nearest-neighbour ferromagnet. Spins take values $\sigma_i=\pm 1$, the interaction $K\ge0$ and uniform field $h$ are dimensionless, and each bond is counted once.
+We study the simple cubic nearest-neighbour ferromagnet. Spins take values $\sigma_i=\pm 1$, the interaction $K\ge0$ and uniform field $h$ are dimensionless, and each bond is counted once.
 
 $$
 p(K,h)=\lim_{\Lambda\uparrow\mathbb Z^3}
@@ -13,6 +13,20 @@ $$
 The physical free energy per site is $-k_BT p$. The right field derivative at zero is the spontaneous magnetization. All logarithms are natural unless a base is shown.
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
+
+## Singular behaviour at the Lee–Yang edge
+
+Let $\alpha$ be the Taylor radius of the bulk pressure in $h$ at zero, and $\alpha_n$ the first positive imaginary field zero in a free cube of side $n$. Fix $0<K<K_c$, write $h=iy$, and let $\Delta=1-(y/\alpha)^2\downarrow0$. The [edge response argument](theory/EdgeResponse.md) gives
+$$
+ c_K\Delta^{-1/2}\le p''(iy)\le C_K\Delta^{-5/4},
+ \qquad c_K\Delta^{-1/10}\le \xi_2(iy)\le C_K\Delta^{-1/2},
+ \qquad 0\le\alpha_n/\alpha-1\le C_K(\log n/n)^2
+$$
+for large $n$ in the last estimate. Here $\xi_2$ is the second-moment length of the truncated pair. If the density just above the edge has a power $\sigma$, the resulting bounds are $-1/4\le\sigma\le1/2$. The fixed-temperature proof needs no critical scaling assumption. It uses positive spectral weights for individual sites and a local imaginary-field shift that bounds spatial variation of the response.
+
+[Movement of the edge with temperature](theory/LeeYang.md) is a different limit. Given the real critical plus-shell estimate $\pi_c(r)^2\lesssim g_c(r)$, we get $\alpha\asymp(\chi\xi^3)^{-1/2}$ on approach from the disordered side, with simultaneous bounds on all response orders. The note distinguishes external inputs, a [proposed plane argument for the bubble bound](theory/Bubble.md), and conclusions independent of that input.
+
+At [high temperature](series/Edge/Matching.md), $\alpha(K)=\pi/2-\rho\sqrt K+O(K^{3/2})$, with $4.366929443726\le\rho\le4.387809575289$ for the adjacency norm of the self-avoiding walk tree. [Explicit finite-coupling enclosures](series/Edge/README.md) give $0.007771953881\le\tan\alpha\le0.074702579195$ and $12.445230250\le\chi\le28.315120294$ at $\tanh K=0.2$. The widening intervals near criticality expose the limits of finite moments and bounded walk memory.
 
 ## A reversed sheet, the periodic film and the cost of transfer
 

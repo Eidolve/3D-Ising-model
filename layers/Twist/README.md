@@ -34,7 +34,7 @@ $$
  \boxed{\Delta(2q,s)=\Delta(q,s)+
  \frac{s^2}{4q^2}\big[C_A(q,s)-C_P(q,s)\big].}
 $$
-We start at $q=2s$, using the single-copy absence of odd winding in the ordinary periodic system. The lateral steps use [the periodic simulation](../Winding/README.md) as well as [signed common-support ratios](lateral.csv). At $q/s=4$ the independent direct short-axis observations are held out of the reconstruction.
+We start at $q=2s$, using the single-copy absence of odd winding in the ordinary periodic system. The two lateral steps use [the periodic simulation](../Winding/README.md) as well as [signed common-support ratios](lateral.csv). At $q/s=4$ the independent direct short-axis observations are held out of the reconstruction.
 
 | $s$ | Aspect 2, direct | 3, direct | 4, direct | 4, rebuilt | 8, rebuilt |
 |---:|---:|---:|---:|---:|---:|
@@ -58,7 +58,7 @@ OMP_NUM_THREADS=6 python run_twist.py
 python twist_summary.py
 ```
 
-[Raw counts](twist.csv) use independent seeds in the base and joined graphs. Each has 24 chains with 192 discarded sweeps followed by 100 to 10,000 measured sweeps. Half start aligned and half start with independent fair spins. The signed and comparison calculations cost 2,155,200 retained paired sweeps and 22,808,836,608 single-spin site visits including burn-in. The initial 19 pairs of geometries took about 72 seconds on seven threads, the next four about 62 seconds on six threads and the final two about 36 seconds on eight threads. Site memory is linear in volume.
+[Raw counts](twist.csv) use independent seeds in the base and joined graphs. Each has 24 chains with 192 discarded sweeps followed by 100 to 10,000 measured sweeps. Half start aligned and half start with independent fair spins. The additional calculations cost 2,121,600 retained paired sweeps and 17,851,169,280 single-spin site visits including burn-in. The initial 19 pairs of geometries took about 72 seconds on seven threads and the last four about 62 seconds on six threads. Site memory is linear in volume.
 
 Errors are leave-one-chain-out jackknife standard errors with pooled point estimates, as in the periodic experiment. Zero empirical scatter in a probability is possible when no violations were seen. In particular two of the side-16 thickness joined ensembles had no rejections in 2,400 measured sweeps each. Sampling errors do not bound initialization effects. A ratio estimate can exceed one or a lateral correction can be negative under sampling fluctuations, although exact transfer positivity in a lateral direction gives $B_A\le1$. The raw ratios are retained without clipping.
 
@@ -79,22 +79,3 @@ is nonnegative. The paired estimates below use the lateral reconstructions on bo
 | 16 | 0.07927(246) | 0.06760(262) | 0.01322(221) |
 
 At thickness 16 the rescaled gap shifts by about 0.012 when the aspect doubles. This exceeds the uncertainty from statistical fluctuations at either aspect. A thickness extrapolation at fixed aspect would retain a geometric correction. Even a clear separation from zero in the table leaves open whether the joint-limit inequality $\delta_{\rm tw}\ge7\theta/4$ is strict. The straight axial circuits of the finite-graph proof give an exponentially small lower bound as thickness increases.
-
-## 5. Which thickness produces the observed drift?
-
-Write $G_{\rm cover}=(s/q)^2\log(B/A)$ as above. Subtracting the two recursions gives the exact shift
-$$
- G_{\rm cover}(2q,s)-G_{\rm cover}(q,s)=
- \frac{s^2}{4q^2}\left[C_A(q,s)+C_P(q,s)-C_P(q,2s)\right].
-$$
-Here the periodic cost at twice the thickness enters with a negative sign. At $s=8$ two additional signed geometries allow the same comparison at aspect 16.
-
-| Aspect change | $C_A(q,8)$ | $C_P(q,8)$ | $C_P(q,16)$ | Change of $\Delta$ | Change of $G_{\rm cover}$ |
-|---:|---:|---:|---:|---:|---:|
-| 2 to 4 | 0.06321 | 0.94188 | 1.61261 | −0.054917(332) | −0.037970(521) |
-| 4 to 8 | 0.00031 | 0.23152 | 0.95374 | −0.003613(50) | −0.011280(178) |
-| 8 to 16 | −0.00014 | 0.01044 | 0.23756 | −0.0000413(41) | −0.0008877(274) |
-
-[The shift errors](cover_shift.csv) are much smaller than the individual uncertainties because the shared starting estimate cancels identically. The signed cost in the last row comes from just one joined-ensemble rejection across the two new geometries, so its negative point estimate and empirical error do not resolve its true value near zero. The periodic term at thickness 16 is much larger than both costs at thickness 8. At aspect 16 the measured $G_{\rm cover}$ is $0.06900(142)$, the reconstructed $A$ is $(2.53\pm0.62)\times10^{-38}$, and $B$ is $(1.19\pm0.28)\times10^{-30}$. These ratios were inferred using the lateral recursions. The counts contain no direct measurements of events at such low frequencies.
-
-The [direct short-direction data](cover_direct.csv) show a reversal on the other side of the cube. At $s=8$, aspects $1/2,1,2$ give $G_{\rm cover}=0.04228(209),0.14558(132),0.11914(104)$. In the fixed-section long-cylinder limit, [strict separation of even modes](../../theory/Orientation.md) shows that the leading changes of $A$ and $B$ cancel. [Two closed walks](../../theory/Loops.md) give the crossover when the transverse coupling decreases as the cylinder length increases.

@@ -65,25 +65,3 @@ from the full target by orthogonal projection of the product likelihood. Subtrac
 | 12 | 50,284 | 0.382930 | 0.38285 | 0.000000357 |
 
 The translation orbit loses 2.38108 bits per copy and sign removal loses one. These bounds concern dependence between the two complete observations. No single-spin reconstruction task is substituted.
-
-## 4. A strict inequality at every fixed connected width
-
-There is a useful strengthening of (1). Choose a spanning tree $H$ in one layer, with positive couplings $K_e$, and set
-$$
- b_H=\prod_{e\in H}(1-\operatorname{sech}^2 K_e).
-$$
-For a connected section of at least two sites the even-sector eigenvalue satisfies
-$$
- \boxed{\quad \lambda_e\le (1-b_H)\lambda^2<\lambda^2.\quad} \tag{3}
-$$
-
-Return to the first switch of Section 1 in a cylinder with free ends. A contributing aggregate of the two currents has **at least two distinct components** meeting the left set $A$ oddly, since $|A|$ is even. Each meets the right set $B$ oddly. Both must visit every intervening layer. Consequently at no intervening layer can the aggregate contain every edge of the chosen spanning tree. The switch changes only the allocation of the edges between the currents, so this restriction survives it. Keep the restriction when dropping the other connectivity conditions.
-
-For each chosen $i,j$ the two resulting currents have sources $\{i,j\}$ and $(A\setminus\{i\})\cup (B\setminus\{j\})$. Given **all individual edge parities** of the currents, their multiplicities are independent Poisson variables conditioned to those parities. Each tree edge is occupied by at least one current with probability one if either parity is odd, and otherwise with probability $1-\operatorname{sech}^2 K_e$. The probability to miss the full tree on all $s-1$ intervening layers is at most $(1-b_H)^{s-1}$. This holds uniformly in the parities and in the cylinder length.
-
-Pass to the stationary cylinder. The first switched factor is a pair correlation bounded by $\lambda^s$. The other is the correlation between two odd monomials of unit norm, hence bounded by $\lambda^s$ as well. Thus
-$$
- 0\le\operatorname{Cov}(\sigma_A,\sigma_B)
- \le |A||B|(1-b_H)^{s-1}\lambda^{2s}.
-$$
-Expand a centred even eigenfunction into spin monomials and take the $s$th root as before. The constant in (3) can be very small as the width increases, so (3) does not establish strict separation in rescaled energy in the continuum. [Seam.md](Seam.md) uses strictness at fixed width to compute the first surviving term of the logarithmic cover ratio.

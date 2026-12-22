@@ -22,13 +22,6 @@ def main(paired=False):
         a=samples[q,q,s][:,0]
         if min(a)>0:out.append([q,s,q//s,*value(a),*value(-np.log(a)*(s/q)**2)])
     write('direct.csv','q s aspect A SE_A Delta SE',out)
-    direct=[]
-    for q,w,s in sorted(samples,key=lambda key:(key[2],key[0])):
-        if q!=w: continue
-        a,b=samples[q,q,s][:,:2].T
-        if min(a)>0 and min(b)>0:
-            direct.append([s,q,q/s,*value(np.log(b/a)*(s/q)**2)])
-    write('cover_direct.csv','s q aspect gap SE_gap',direct)
     tab={}
     for r in rows(D/'twist.csv'):
         s,q,w,ap,mode,j,seed,burn,n,m=map(int,r.values())
@@ -53,14 +46,13 @@ def main(paired=False):
     write('lateral.csv','s q w twisted p_base SE_base p_join SE_join ratio SE ordered_minus_random_base ordered_minus_random_join transfer_ratio',out)
     out=[]
     gaps=[]
-    moves=[]
     if paired:
         from rank import film_log_ratio
         G=film_log_ratio()
     for s in [4,6,8,12,16]:
         q=2*s
         a=-np.log(samples[q,q,s][:,0])
-        for _ in range(3):
+        for _ in range(2):
             try:
                 p=-2*np.log(samples[s,q,q][:,1])-np.log(samples[s,2*q,q][:,1])
                 ap=-2*np.log(ratio[s,q,q,1])-np.log(ratio[s,q,2*q,1])
@@ -71,11 +63,6 @@ def main(paired=False):
             if paired:
                 g=G(q,s)
                 gap=(a-g)*(s/q)**2
-                prev_G=G(q//2,s)
-                cp2=g-4*prev_G+2*p
-                scale=(s/q)**2
-                moves.append([s,q//2,q,*value(ap),*value(p),*value(cp2),*value(scale*(ap-p)),
-                              *value(scale*(ap+p-cp2))])
                 gaps.append([s,q,q//s,*value(delta),*value(g*(s/q)**2),*value(gap),
                              *value(np.exp(g-a))])
             diff=['','']
@@ -85,7 +72,6 @@ def main(paired=False):
     write('reconstructed.csv','s q aspect C_P SE_P C_AP SE_AP Delta SE A SE_A difference SE_difference',out)
 
     if paired:
-        write('cover_shift.csv','s q doubled_q C_A SE_A C_P SE_P C_P2 SE_P2 shift_delta SE_delta shift_gap SE_gap',moves)
         write('cover.csv','s q aspect minus_logA_scaled SE_A minus_logB_scaled SE_B gap SE_gap A_div_B SE_ratio',gaps)
 
 if __name__=='__main__':
