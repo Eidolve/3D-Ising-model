@@ -21,6 +21,8 @@ $$
 $$
 Thus rank one suffices for either problem at any fixed error. Conversely the second lower bound in (1) forces the error of every product approximation to tend to one when $k\rho^2\to\infty$. Section 6 gives the exact transition curve for any fixed rank.
 
+[The limiting error at a specified positive rank](Budget.md) determines the intermediate case $\log r^+ / \sqrt k\to c$, including a field-dependent coefficient at fixed width.
+
 The Shannon mutual information of one pair is of order $\rho^2$, while the infimum of $I(X,Y;Z)$ over finite hidden variables making $X,Y$ conditionally independent (Wyner common information) is of order $\rho$. We prove the fixed-error separation directly, without relying on an asymptotic source coding theorem.
 
 The dimension-specific work enters through the uniform spectral bounds in Section 1. At a fixed transverse size the long-distance arguments apply to any finite reversible chain with positive transfer spectrum and a unique stationary state, with constants depending on the chain. In particular a single two-state chain already exhibits the two rank costs. Uniformity as the layer size diverges is the issue for the 3D model.

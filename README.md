@@ -14,6 +14,17 @@ The physical free energy per site is $-k_BT p$. The right field derivative at ze
 
 These are **AI-assisted research drafts and reproducible computations**. The arguments below are proposed for independent mathematical scrutiny. They have not been peer reviewed or formally verified. The exact critical coupling, exact exponents and an analytic solution of the full equation of state remain open in this project.
 
+## At equal correlation strength, field changes the cost of a positive mixture
+
+[The optimal error at a prescribed positive rank](theory/Budget.md) reduces the many-copy problem to a weighted Euclidean projection on single-copy kernels, with the sum of two relative entropies as cost. At a fixed cross-section take $\sqrt{k}(\lambda_2/\lambda_1)^s\to1$ and $\log r/\sqrt{k}\to c$. Here $r$ counts products of probability laws, each of which may couple all $k$ copies within either side. The coupling is fixed at $K=0.221654626$.
+
+| Section | Field | Least $c$ for vanishing TV | Limiting TV at $c=0.6$ |
+|---|---:|---:|---:|
+| Sides 3, 4 and 5 | 0 | 1 | 0.158519… |
+| Side 3 | 0.1 | Between 0.58021637 and 0.58021642 | 0 |
+
+[Slow-mode enclosures](layers/Phi.md) yield the whole zero-field curve $2\Phi_{\rm N}((1-c)_+/2)-1$ at these widths. At positive field the upper construction uses rare, strongly biased conditional laws. [Integer interval calculations](layers/entropy.py) establish an accompanying dual bound over all real tilt parameters. The fixed-width coefficients do not require bulk scaling assumptions. Their infinite-section limits are unknown.
+
 ## How much of a layer survives propagation?
 
 For a square periodic section of side $q$, let $T$ be the symmetric transfer, $v$ its positive unit Perron vector, $A=T/\lambda_1$, and $S_j=\operatorname{tr} A^j$. Two entire layers at distance $s$ in the infinite cylinder have joint law $J_s(x,y)=v_x A^s(x,y)v_y$.

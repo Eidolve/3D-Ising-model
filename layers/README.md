@@ -1,6 +1,6 @@
 # Layer and slab experiments
 
-These finite-width calculations use double precision, with no interval claim. The input $K=0.221654626$ is held fixed at $h=0$. Run from this directory. The programs use the transfer implementation in the adjacent pressure directory.
+The original finite-width calculations use double precision. The [slow eigenfunction](Phi.md) and [entropy calculation](../theory/Budget.md) additionally use integer enclosures. The input $K=0.221654626$ is held fixed at $h=0$. Run from this directory. The programs use the transfer implementation in the adjacent pressure directory.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -37,6 +37,16 @@ OPENBLAS_NUM_THREADS=2 python crossover.py
 [Cosine rotations](rotation.csv) retain the Euclidean optimum. See [Positive.md](../theory/Positive.md). [Moment matching](bridge.csv) keeps real middle configurations with [positive weights](bridge_nodes.csv). To select a basic solution of the moment equations we minimize the weighted squared norm of the next twelve eigenfunctions. The spectral basis and selected nodes can vary under rotations in degenerate spaces. The error calculation includes all $512^2$ endpoint pairs.
 
 For example at separation six the seven-mode moment equations give 28 nodes. The largest relative error is $0.5814\%$. Equal weights on exactly those nodes give $5.5743\%$. The ordinary 28-mode spectral truncation gives $3.45\times10^{-8}$ relative error. This construction illustrates [positive quadrature](../theory/Relative.md) with physical middle configurations. The ordinary truncation is much more accurate here. [Periodic sampling and orbit reduction](../theory/PeriodicSample.md) remove the need to input the Perron vector and the transfer eigenfunctions.
+
+## Field dependence of the sharp rank coefficient
+
+[Phi.md](Phi.md) describes the monotone eigenfunction and the separate integer enclosure of its maximum at three widths. [Budget.md](../theory/Budget.md) derives the coefficient for vanishing error and the projection formula for general rates. Run the following in this directory to reproduce [the parity computations](phi.csv) and [the interval inequalities](entropy.txt).
+
+```sh
+g++ -O3 -std=c++20 -march=native -fopenmp phi.cpp -o phi
+OMP_NUM_THREADS=2 python phi.py
+OPENBLAS_NUM_THREADS=1 python entropy.py
+```
 
 ## Independent copies of a weakly correlated pair
 
