@@ -48,6 +48,8 @@ OMP_NUM_THREADS=2 python phi.py
 OPENBLAS_NUM_THREADS=1 python entropy.py
 ```
 
+Run `python erase.py` with the existing crossover.csv to compare [translation and spin-flip orbits](erase.csv). [Orientation.md](../theory/Orientation.md) derives both bounds and treats shared random flips.
+
 ## Independent copies of a weakly correlated pair
 
 [Common.md](../theory/Common.md) predicts a limiting error $2\Phi_{\rm N}(\sqrt v/2)-1$ for the best fixed rank in total variation when $v=k[\operatorname{tr}(T/\lambda_1)^{2s}-1]$ tends to a positive constant. [crossover.csv](crossover.csv) evaluates the error of the independent distribution, which attains the limit in the proof. The computation does not optimize over all rank-constrained tables.

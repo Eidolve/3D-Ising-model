@@ -136,6 +136,12 @@ $$
 $$
 This depends on the shape of the normalized eigenfunction. The gap has already been removed by matching $A$.
 
+The supremum bound in this small-field argument can be weakened to the strict zero-field Gaussian moment inequality away from zero and $m_4(0)<3$. For the same stationary tilt set $w=ut$ and compare
+$$
+ F_t(w)=\mathbb E e^{wZ/t}-\exp[(D/t^2)w(w-t)] .
+$$
+Its two double zeros are at $0,t$. It converges locally with four derivatives to the zero-field moment generating function minus $e^{w^2/2}$ by finite support. The fourth derivative is therefore strictly negative in a fixed neighbourhood of zero for small fields. Hermite interpolation at the two double zeros gives $F_t(w)=F_t^{(4)}(\xi)w^2(w-t)^2/24\le0$ there. On the remaining compact intervals use the strict limiting inequality, and for large $|w|$ use uniform boundedness of $Z/t$ against quadratic growth of the exponent on the right. This proves (5) also in the small- and large-coupling regimes of [Phi.md](../layers/Phi.md) at every fixed square side.
+
 ### A finite field at which the sharp coefficient can be enclosed
 
 For $q=3$, $K=221654626/10^9$ and $h=1/10$ we obtain

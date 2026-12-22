@@ -25,6 +25,8 @@ These are **AI-assisted research drafts and reproducible computations**. The arg
 
 [Slow-mode enclosures](layers/Phi.md) yield the whole zero-field curve $2\Phi_{\rm N}((1-c)_+/2)-1$ at these widths. At positive field the upper construction uses rare, strongly biased conditional laws. [Integer interval calculations](layers/entropy.py) establish an accompanying dual bound over all real tilt parameters. The fixed-width coefficients do not require bulk scaling assumptions. Their infinite-section limits are unknown.
 
+[Which information survives?](theory/Orientation.md) At zero field, retaining each layer up to a translation preserves the full limiting curve at fixed width. Forgetting the overall sign on just one side in each copy removes the signal. For shared random flips, the mean squared overlap of two independent sign patterns determines whether any signal remains.
+
 ## How much of a layer survives propagation?
 
 For a square periodic section of side $q$, let $T$ be the symmetric transfer, $v$ its positive unit Perron vector, $A=T/\lambda_1$, and $S_j=\operatorname{tr} A^j$. Two entire layers at distance $s$ in the infinite cylinder have joint law $J_s(x,y)=v_x A^s(x,y)v_y$.
